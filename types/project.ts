@@ -30,6 +30,10 @@ export interface Project {
   license?: string;
   order?: number;
   imageUrl?: string;
+  imageUrl_pt?: string;
+  imageUrl_en?: string;
+  /** App screenshot: show it as a window over the project palette. */
+  imageFramed?: boolean;
   category?: string;
   technologies?: Technology[];
   githubUrl?: string;

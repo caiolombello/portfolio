@@ -42,7 +42,9 @@ export default async function Home() {
 
   const role = person.role;
   const featured = projects.filter((project) => project.featured).slice(0, 7);
-  const building = projects.filter((project) => project.status === "alpha");
+  const building = featured
+    .filter((project) => project.status !== "private")
+    .slice(0, 4);
 
   return (
     <>

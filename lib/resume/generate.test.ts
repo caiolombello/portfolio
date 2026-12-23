@@ -26,6 +26,7 @@ function createModel(locale: ResumeLocale): ResumeModel {
     education: [],
     certifications: [],
     trainingBadges: [],
+    projects: [],
     languages: [],
     skills: [],
     skillGroups: [],
@@ -39,6 +40,7 @@ function createModel(locale: ResumeLocale): ResumeModel {
       certifications: isPortuguese ? "Certificações" : "Certifications",
       trainingBadges: isPortuguese ? "Cursos e badges" : "Training badges",
       languages: isPortuguese ? "Idiomas" : "Languages",
+      projects: isPortuguese ? "Projetos" : "Projects",
     },
   };
 }

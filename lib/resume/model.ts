@@ -20,6 +20,17 @@ const ResumeCredentialSchema = z.object({
   url: z.string().url().optional(),
 });
 
+const ResumeProjectSchema = z.object({
+  title_pt: z.string(),
+  title_en: z.string(),
+  shortDescription_pt: z.string(),
+  shortDescription_en: z.string(),
+  githubUrl: z.string().url().optional(),
+  featured: z.boolean().default(false),
+  order: z.number().default(99),
+  updatedAt: z.string().optional(),
+});
+
 const ResumeSourceSchema = z.object({
   profile: ProfileSchema,
   experiences: z.array(ExperienceSchema),
@@ -27,6 +38,7 @@ const ResumeSourceSchema = z.object({
   skills: z.array(SkillSchema),
   certifications: z.array(ResumeCredentialSchema).default([]),
   trainingBadges: z.array(ResumeCredentialSchema).default([]),
+  projects: z.array(ResumeProjectSchema).default([]),
 });
 
 export type ResumeSource = z.input<typeof ResumeSourceSchema>;
@@ -59,6 +71,12 @@ export interface ResumeEducation {
   description?: string;
 }
 
+export interface ResumeProject {
+  title: string;
+  url: string;
+  description: string;
+}
+
 export interface ResumeSkillGroup {
   category: string;
   items: string[];
@@ -82,6 +100,10 @@ export interface ResumeModel {
   certifications: ResumeCredential[];
   trainingBadges: ResumeCredential[];
   languages: ResumeLanguage[];
+  /** Featured open-source projects */
+  projects: ResumeProject[];
+  /** Latest content date, so an unchanged resume generates the same PDF */
+  updatedAt?: string;
   labels: {
     about: string;
     experience: string;
@@ -90,6 +112,7 @@ export interface ResumeModel {
     certifications: string;
     trainingBadges: string;
     languages: string;
+    projects: string;
   };
 }
 
@@ -104,6 +127,7 @@ const labels: Record<ResumeLocale, ResumeModel["labels"]> = {
     certifications: "Certificações",
     trainingBadges: "Cursos e badges",
     languages: "Idiomas",
+    projects: "Projetos open source",
   },
   en: {
     about: "About",
@@ -113,6 +137,7 @@ const labels: Record<ResumeLocale, ResumeModel["labels"]> = {
     certifications: "Certifications",
     trainingBadges: "Training badges",
     languages: "Languages",
+    projects: "Open-source projects",
   },
 };
 
@@ -168,6 +193,14 @@ export function buildResumeModels(input: unknown): ResumeModels {
     (a, b) => timestamp(b.endDate) - timestamp(a.endDate),
   );
 
+  const projects = source.projects
+    .filter((project) => project.featured && project.githubUrl)
+    .sort((a, b) => a.order - b.order);
+  const updatedAt = source.projects
+    .map((project) => project.updatedAt ?? "")
+    .sort()
+    .at(-1);
+
   return Object.fromEntries(
     resumeLocales.map((locale) => {
       const profile = source.profile[locale];
@@ -221,6 +254,15 @@ export function buildResumeModels(input: unknown): ResumeModels {
           name: locale === "pt" ? language.name_pt : language.name_en,
           level: locale === "pt" ? language.level_pt : language.level_en,
         })),
+        projects: projects.map((project) => ({
+          title: locale === "pt" ? project.title_pt : project.title_en,
+          url: project.githubUrl as string,
+          description:
+            locale === "pt"
+              ? project.shortDescription_pt
+              : project.shortDescription_en,
+        })),
+        updatedAt: updatedAt || undefined,
         labels: labels[locale],
       };
 

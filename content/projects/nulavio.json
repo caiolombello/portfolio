@@ -1,0 +1,62 @@
+{
+  "id": "nulavio",
+  "title_pt": "Nulavio",
+  "title_en": "Nulavio",
+  "tagline_pt": "A web é sua. Seus dados também.",
+  "tagline_en": "The web is yours. So is your data.",
+  "shortDescription_pt": "Navegador open source para Linux, construído a partir do código do Firefox: proteção contra rastreamento desde a primeira abertura, perfis cifrados no disco e nenhuma telemetria.",
+  "shortDescription_en": "An open-source browser for Linux, built from the Firefox source: tracking protection from the first launch, profiles encrypted on disk and no telemetry.",
+  "description_pt": "O Nulavio parte do código do Firefox com assinatura verificada e já abre protegido: uBlock Origin, proteção contra rastreamento no modo rigoroso, somente HTTPS e Global Privacy Control. Trabalho, banco e vida pessoal ficam em perfis separados, cada um com seus próprios cookies, logins e extensões, e os perfis protegidos são cifrados no disco sem chave mestra.\n\nA cada abertura, o Nulavio Guard compara extensões, autoridades certificadoras e configurações com a sessão anterior e avisa quando algo mudou por fora. Agentes de IA podem usar o navegador por MCP, mas trabalham em um perfil próprio, com permissões concedidas por você, registro de atividade e parada de emergência.\n\nO projeto acompanha o canal de lançamento do Firefox, com a meta de publicar correções de segurança em até 24 horas, e distribui a versão alpha em repositórios assinados para Fedora e Ubuntu.",
+  "description_en": "Nulavio starts from signature-verified Firefox source and is protected from the first launch: uBlock Origin, tracking protection in strict mode, HTTPS-only and Global Privacy Control. Work, banking and personal life stay in separate profiles, each with its own cookies, logins and extensions, and protected profiles are encrypted on disk with no master key.\n\nOn every start, Nulavio Guard compares extensions, certificate authorities and settings with the previous session and tells you when something changed from outside. AI agents can use the browser over MCP, but they work in a profile of their own, with permissions you grant, an activity log and an emergency stop.\n\nThe project follows the Firefox release channel, aims to ship security fixes within 24 hours, and publishes the alpha through signed repositories for Fedora and Ubuntu.",
+  "highlights_pt": [
+    "Compilado do código do Firefox com assinatura verificada, sem telemetria e sem conta.",
+    "uBlock Origin, proteção rigorosa contra rastreamento e somente HTTPS ativos em todo perfil novo.",
+    "Perfis cifrados que abrem com senha, código de recuperação ou login do desktop.",
+    "Nulavio Guard: aviso e reversão quando extensões, certificados ou configurações mudam por fora.",
+    "Ponte MCP para agentes de IA, com perfil isolado, permissões, registro e parada de emergência.",
+    "Repositórios dnf e APT assinados para Fedora e Ubuntu."
+  ],
+  "highlights_en": [
+    "Built from signature-verified Firefox source, with no telemetry and no account.",
+    "uBlock Origin, strict tracking protection and HTTPS-only on in every new profile.",
+    "Encrypted profiles that open with a password, a recovery code or your desktop login.",
+    "Nulavio Guard: a warning, and an undo, when extensions, certificates or settings change from outside.",
+    "An MCP bridge for AI agents, with an isolated profile, permissions, a log and an emergency stop.",
+    "Signed dnf and APT repositories for Fedora and Ubuntu."
+  ],
+  "imageUrl_pt": "/images/projects/nulavio-pt.webp",
+  "imageUrl_en": "/images/projects/nulavio-en.webp",
+  "imageFramed": true,
+  "category": "linux-desktop",
+  "status": "alpha",
+  "year": 2026,
+  "license": "MPL-2.0",
+  "technologies": [
+    {
+      "tech": "Firefox"
+    },
+    {
+      "tech": "Python"
+    },
+    {
+      "tech": "JavaScript"
+    },
+    {
+      "tech": "MCP"
+    },
+    {
+      "tech": "RPM"
+    },
+    {
+      "tech": "Debian"
+    }
+  ],
+  "githubUrl": "https://github.com/nulavio/nulavio",
+  "liveUrl": "https://nulavio.net/",
+  "liveUrl_pt": "https://nulavio.net/",
+  "liveUrl_en": "https://nulavio.net/en/",
+  "featured": true,
+  "order": 2,
+  "createdAt": "2026-10-25",
+  "updatedAt": "2026-12-23"
+}

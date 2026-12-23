@@ -11,8 +11,8 @@ interface TurnstileApi {
     container: HTMLElement,
     options: {
       sitekey: string;
-      theme: "dark";
-      size: "flexible";
+      theme: "light" | "dark";
+      size: "flexible" | "compact";
       action?: string;
       callback: (token: string) => void;
       "expired-callback": () => void;
@@ -98,12 +98,19 @@ export function TurnstileWidget({
 
     loadTurnstile()
       .then((api) => {
-        if (!active || !containerRef.current || widgetIdRef.current) return;
+        const container = containerRef.current;
+        if (!active || !container || widgetIdRef.current) return;
         apiRef.current = api;
-        widgetIdRef.current = api.render(containerRef.current, {
+        widgetIdRef.current = api.render(container, {
           sitekey: siteKey,
-          theme: "dark",
-          size: "flexible",
+          theme: document.documentElement.classList.contains("dark")
+            ? "dark"
+            : "light",
+          // The flexible widget needs at least 300px
+          size:
+            container.clientWidth > 0 && container.clientWidth < 300
+              ? "compact"
+              : "flexible",
           ...(action ? { action } : {}),
           callback: onVerify,
           "expired-callback": onExpire,

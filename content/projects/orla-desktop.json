@@ -2,29 +2,39 @@
   "id": "orla-desktop",
   "title_pt": "Orla Desktop",
   "title_en": "Orla Desktop",
-  "tagline_pt": "Um dock nativo e personalizável para o KDE Plasma.",
-  "tagline_en": "A customizable native dock for KDE Plasma.",
-  "shortDescription_pt": "Dock open source para KDE Plasma com aplicativos fixados, alternância de janelas, perfis de aparência e widgets de relógio, Pomodoro e mídia. Projeto em alpha, com componentes opcionais ainda experimentais.",
-  "shortDescription_en": "An open-source KDE Plasma dock with pinned apps, window switching, appearance profiles and clock, Pomodoro and media widgets. An alpha project with optional components still experimental.",
-  "description_pt": "O Orla Desktop oferece um dock nativo para fixar, reordenar e abrir aplicativos, alternar entre janelas e organizar widgets. A aparência pode ser pré-visualizada antes de aplicar, com presets, cores, opacidade, espaçamento e movimento reduzido. Perfis manuais guardam aplicativos, aparência e organização dos widgets.\n\nIntegrações opcionais leem arquivos de estado locais do QuotaLantern, PeriGauge e FalaTrace, sem iniciar esses aplicativos nem chamar suas APIs online. O projeto está em alpha; a barra opcional, o launcher e partes do Control Center são experimentais, com integração e qualificação nativa ainda incompletas.",
-  "description_en": "Orla Desktop provides a native dock for pinning, reordering and launching apps, switching between windows and arranging widgets. Appearance can be previewed before applying, with presets, colors, opacity, spacing and reduced motion. Manual profiles store apps, appearance and widget organization.\n\nOptional integrations read local state files from QuotaLantern, PeriGauge and FalaTrace without starting those apps or calling their online APIs. The project is in alpha; the optional bar, launcher and parts of the Control Center are experimental, with integration and native qualification still incomplete.",
+  "tagline_pt": "Seu desktop. Seu ritmo.",
+  "tagline_en": "Your desktop. Your rhythm.",
+  "shortDescription_pt": "Dock para o KDE Plasma com perfis, temas e widgets: aplicativos, janelas, mídia, calendário e Pomodoro em um só lugar, com tudo reversível.",
+  "shortDescription_en": "A dock for KDE Plasma with profiles, themes and widgets: apps, windows, media, calendar and Pomodoro in one place, with every change reversible.",
+  "description_pt": "O Orla Dock é um applet para o KDE Plasma que reúne aplicativos fixados, janelas abertas e widgets de relógio, mídia, calendário e Pomodoro. Cada perfil guarda seus próprios aplicativos, aparência e filtros, então trabalho e jogos podem ter docks diferentes. As mudanças de aparência são exibidas antes de valer: Aplicar salva, Cancelar descarta.\n\nO mesmo cuidado vale para o resto do desktop. As ferramentas experimentais que trocam a barra, o tema e a decoração das janelas guardam o estado original e sabem restaurá-lo. O dock também lê os dados locais do QuotaLantern, do PeriGauge e do FalaTrace, quando estão instalados.",
+  "description_en": "Orla Dock is a KDE Plasma applet that brings together pinned apps, open windows and widgets for clock, media, calendar and Pomodoro. Each profile keeps its own apps, look and filters, so work and games can have different docks. Appearance changes are previewed before they count: Apply saves, Cancel discards.\n\nThe rest of the desktop gets the same care. The experimental tools that change the bar, theme and window decoration keep the original state and know how to restore it. The dock also reads local data from QuotaLantern, PeriGauge and FalaTrace when they are installed.",
   "highlights_pt": [
-    "Aplicativos fixados, alternância de janelas e visibilidade configurada pelo painel do Plasma.",
-    "Presets de aparência com pré-visualização, aplicação explícita e perfis manuais.",
-    "Relógio, Pomodoro, calendário KDE e controles de mídia MPRIS; integrações locais opcionais desativadas por padrão."
+    "Perfis com aplicativos, aparência e ordem dos widgets independentes.",
+    "Temas prontos (Vidro, Vidro claro, Meia-noite e Papel) e editor com prévia antes de aplicar.",
+    "Central de Controle experimental: som, brilho, Wi-Fi, Bluetooth e Não Perturbe.",
+    "Contadores de não lidos, pilha de downloads e ilha de Pomodoro na beta 0.3.0.",
+    "Alterações no desktop com backup verificado e comando de restauração.",
+    "Integração local com QuotaLantern, PeriGauge e FalaTrace."
   ],
   "highlights_en": [
-    "Pinned apps, window switching and visibility configured through the Plasma panel.",
-    "Appearance presets with preview, explicit application and manual profiles.",
-    "Clock, Pomodoro, KDE calendar and MPRIS media controls; optional local integrations disabled by default."
+    "Profiles with their own apps, look and widget order.",
+    "Ready-made themes (Glass, Frost, Midnight and Paper) and an editor that previews before applying.",
+    "Experimental Control Center: sound, brightness, Wi-Fi, Bluetooth and Do Not Disturb.",
+    "Unread badges, a downloads stack and a Pomodoro island in beta 0.3.0.",
+    "Desktop changes with a verified backup and a restore command.",
+    "Local integration with QuotaLantern, PeriGauge and FalaTrace."
   ],
+  "imageUrl": "/images/projects/orla-desktop.webp",
   "category": "linux-desktop",
-  "status": "alpha",
+  "status": "beta",
   "year": 2026,
   "license": "MIT",
   "technologies": [
     {
       "tech": "Qt/QML"
+    },
+    {
+      "tech": "KDE Plasma"
     },
     {
       "tech": "Python"
@@ -33,7 +43,7 @@
       "tech": "C++"
     },
     {
-      "tech": "KDE Plasma"
+      "tech": "D-Bus"
     },
     {
       "tech": "MPRIS"
@@ -42,7 +52,7 @@
   "githubUrl": "https://github.com/caiolombello/orla-desktop",
   "liveUrl": "https://caiolombello.github.io/orla-desktop/",
   "featured": true,
-  "order": 11,
+  "order": 5,
   "createdAt": "2026-10-11",
-  "updatedAt": "2026-11-01"
+  "updatedAt": "2026-12-20"
 }

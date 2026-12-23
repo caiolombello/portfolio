@@ -1,0 +1,55 @@
+{
+  "id": "inodune",
+  "title_pt": "Inodune",
+  "title_en": "Inodune",
+  "tagline_pt": "Libere espaço. Preserve o essencial.",
+  "tagline_en": "Free up space. Keep what matters.",
+  "shortDescription_pt": "App desktop e CLI para Linux que encontra caches de desenvolvimento, simula o impacto e só remove depois da sua confirmação.",
+  "shortDescription_en": "A Linux desktop app and CLI that finds development caches, simulates the impact and only removes after you confirm.",
+  "description_pt": "Quem desenvolve acumula gigabytes em builds, caches de pacotes, worktrees e sessões de agentes. O Inodune analisa a home e os discos locais, separa o que reconhece como descartável do que não tem certeza e mantém protegido todo o resto. Repositórios Git e formatos desconhecidos nunca entram na limpeza.\n\nA interface não tem poder de apagar arquivos: ela envia apenas o identificador de um plano, que o núcleo em Rust revalida antes de executar. O caminho padrão é a Lixeira, a exclusão definitiva é uma escolha separada, e cada execução gera um relatório local do que foi removido e do que mudou no meio do caminho.",
+  "description_en": "Developers pile up gigabytes of builds, package caches, worktrees and agent sessions. Inodune scans your home and local disks, separates what it recognizes as disposable from what it is unsure about, and keeps everything else protected. Git repositories and unknown formats never enter the cleanup.\n\nThe interface has no power to delete files: it only sends the identifier of a plan, which the Rust core validates again before running. The default path is the Trash, permanent deletion is a separate choice, and every run writes a local report of what was removed and what changed along the way.",
+  "highlights_pt": [
+    "Simulação antes de qualquer remoção, no app e na CLI.",
+    "Núcleo em Rust compartilhado entre o app desktop e a linha de comando.",
+    "Arquivos alterados depois da análise são preservados.",
+    "Proteções e exclusões persistentes, revalidadas a cada sessão.",
+    "Sem conta, sem telemetria e sem privilégios de administrador.",
+    "Pacotes DEB, RPM e tarball; interface em português e inglês."
+  ],
+  "highlights_en": [
+    "A simulation before any removal, in the app and the CLI.",
+    "One Rust core shared by the desktop app and the command line.",
+    "Files changed after the scan are preserved.",
+    "Persistent protections and exclusions, checked again on every session.",
+    "No account, no telemetry and no administrator privileges.",
+    "DEB, RPM and tarball packages; interface in Portuguese and English."
+  ],
+  "imageUrl": "/images/projects/inodune.webp",
+  "imageFramed": true,
+  "category": "linux-desktop",
+  "status": "early",
+  "year": 2026,
+  "license": "MIT",
+  "technologies": [
+    {
+      "tech": "Rust"
+    },
+    {
+      "tech": "Tauri"
+    },
+    {
+      "tech": "Svelte"
+    },
+    {
+      "tech": "TypeScript"
+    },
+    {
+      "tech": "Vite"
+    }
+  ],
+  "githubUrl": "https://github.com/caiolombello/inodune",
+  "featured": false,
+  "order": 10,
+  "createdAt": "2026-11-02",
+  "updatedAt": "2026-12-17"
+}

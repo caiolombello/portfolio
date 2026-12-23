@@ -116,7 +116,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
         <div className="mt-10">
           {visible.length > 0 ? (
-            <PostList locale={locale} posts={visible.slice(0, 9)} />
+            <PostList
+              locale={locale}
+              posts={visible.slice(0, 9)}
+              headingLevel="h2"
+            />
           ) : (
             <p className="rounded-2xl border border-dashed p-12 text-center text-muted-foreground">
               {copy.blog.empty}

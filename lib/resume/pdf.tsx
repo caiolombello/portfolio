@@ -93,6 +93,11 @@ const styles = StyleSheet.create({
   skillGroup: {
     marginBottom: 3,
   },
+  projectLink: {
+    fontFamily: "Helvetica-Bold",
+    color: "#172033",
+    textDecoration: "none",
+  },
   skillCategory: {
     fontFamily: "Helvetica-Bold",
   },
@@ -115,6 +120,7 @@ function ResumePdfDocument({ model }: { model: ResumeModel }) {
       author={personalInfo.name}
       subject={model.summary}
       keywords="DevOps, SRE, Cloud, AWS, Kubernetes, Terraform"
+      creationDate={model.updatedAt ? new Date(model.updatedAt) : undefined}
       language={model.locale === "pt" ? "pt-BR" : "en"}
     >
       <Page size="A4" style={styles.page}>
@@ -180,6 +186,20 @@ function ResumePdfDocument({ model }: { model: ResumeModel }) {
             </View>
           ))}
         </View>
+
+        {model.projects.length > 0 && (
+          <View style={styles.section} wrap={false}>
+            <Text style={styles.sectionTitle}>{model.labels.projects}</Text>
+            {model.projects.map((project) => (
+              <Text key={project.title} style={styles.skillGroup}>
+                <Link src={project.url} style={styles.projectLink}>
+                  {project.title}
+                </Link>
+                {`: ${project.description}`}
+              </Text>
+            ))}
+          </View>
+        )}
 
         <View style={styles.section} wrap={false}>
           <Text style={styles.sectionTitle} minPresenceAhead={42}>

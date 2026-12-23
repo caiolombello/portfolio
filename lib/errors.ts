@@ -71,7 +71,7 @@ export class ValidationError extends ContentError {
  * Helper function to format validation errors
  */
 export function formatValidationErrors(error: ZodError): string {
-  return error.errors
+  return error.issues
     .map((err) => `${err.path.join(".")}: ${err.message}`)
     .join("\n");
 }

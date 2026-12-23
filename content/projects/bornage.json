@@ -1,0 +1,58 @@
+{
+  "id": "bornage",
+  "title_pt": "bornage",
+  "title_en": "bornage",
+  "tagline_pt": "Leia a AWS dentro dos limites que você define.",
+  "tagline_en": "Read AWS inside the limits you set.",
+  "shortDescription_pt": "CLI e servidor MCP de inventário AWS, somente leitura, para pessoas e agentes de terminal. Você nomeia as contas; cada resposta diz o que foi lido e o que ficou de fora.",
+  "shortDescription_en": "A read-only AWS inventory CLI and MCP server for people and terminal agents. You name the accounts; every answer says what was read and what was left out.",
+  "description_pt": "Dar a um agente de IA acesso à AWS costuma significar entregar um perfil e torcer. O bornage inverte isso: cada alvo é uma conta, uma região e uma role declaradas em um arquivo, não existe alvo padrão nem curinga, e um perfil que aponta para outra conta é recusado. As operações saem de um catálogo de leitura, e toda resposta informa a conta, a região, quanto foi lido e o que foi cortado por limite.\n\nCom isso dá para seguir as referências de um recurso nos dois sentidos (quem usa este security group?), salvar o inventário em arquivo e comparar dois momentos, ou consultar em SQL pelo Steampipe. O próprio bornage imprime a política IAM de menor privilégio de que precisa, e o mesmo binário atende Claude Code, Codex e Kiro por MCP.",
+  "description_en": "Giving an AI agent access to AWS usually means handing over a profile and hoping for the best. bornage turns that around: each target is one account, one Region and one role declared in a file, there is no default target and no wildcard, and a profile that resolves to another account is refused. Operations come from a read-only catalog, and every answer states the account, the Region, how much was read and what a limit cut off.\n\nWith that you can follow the references of a resource in both directions (who uses this security group?), save the inventory to a file and compare two moments, or query it in SQL through Steampipe. bornage prints the least-privilege IAM policy it needs, and the same binary serves Claude Code, Codex and Kiro over MCP.",
+  "highlights_pt": [
+    "trace: segue as referências de um recurso nos dois sentidos.",
+    "snapshot e diff: inventário em arquivo e comparação com outro momento ou com a conta agora.",
+    "policy: imprime a política IAM de menor privilégio para o que você vai usar.",
+    "Usuários IAM e root são recusados; só roles assumidas, com a conta conferida.",
+    "Servidor MCP por stdio, restrito aos alvos escolhidos ao iniciar.",
+    "Homebrew, go install e binários com atestação de build no GitHub."
+  ],
+  "highlights_en": [
+    "trace: follow the references of a resource in both directions.",
+    "snapshot and diff: inventory in a file, compared with another moment or with the account now.",
+    "policy: prints the least-privilege IAM policy for what you will use.",
+    "IAM users and root are refused; only assumed roles, with the account checked.",
+    "An MCP server over stdio, limited to the targets chosen at startup.",
+    "Homebrew, go install and binaries with GitHub build attestations."
+  ],
+  "imageUrl": "/images/projects/bornage.webp",
+  "category": "cloud-automation",
+  "status": "early",
+  "year": 2026,
+  "license": "Apache-2.0",
+  "technologies": [
+    {
+      "tech": "Go"
+    },
+    {
+      "tech": "AWS"
+    },
+    {
+      "tech": "MCP"
+    },
+    {
+      "tech": "Steampipe"
+    },
+    {
+      "tech": "IAM"
+    },
+    {
+      "tech": "Homebrew"
+    }
+  ],
+  "githubUrl": "https://github.com/caiolombello/bornage",
+  "liveUrl": "https://caiolombello.github.io/bornage/",
+  "featured": true,
+  "order": 3,
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-23"
+}

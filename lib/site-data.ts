@@ -153,6 +153,8 @@ export interface ProjectView {
   githubUrl?: string;
   liveUrl?: string;
   imageUrl?: string;
+  /** App screenshot shown as a window over the project palette */
+  imageFramed: boolean;
   featured: boolean;
   isPrivate: boolean;
 }
@@ -192,7 +194,8 @@ export function toProjectView(project: Project, locale: Locale): ProjectView {
     liveUrl: liveUrl.startsWith("/")
       ? getLocalizedInstitutionalPath(liveUrl, contentLocale(locale))
       : liveUrl || undefined,
-    imageUrl: project.imageUrl || undefined,
+    imageUrl: localized(project, "imageUrl", locale) || undefined,
+    imageFramed: Boolean(project.imageFramed),
     featured: Boolean(project.featured),
     isPrivate: project.status === "private" || !project.githubUrl,
   };

@@ -40,7 +40,7 @@
     /* Brand amber. --primary is for fills; --brand is tuned for text on --background. */
     --brand: 28 92% 36%;
     --gold: 28 92% 36%;
-    --success: 152 62% 34%;
+    --success: 152 64% 26%;
   }
 
   .dark {

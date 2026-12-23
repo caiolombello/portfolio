@@ -30,7 +30,7 @@ export function CareerTimeline({
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 {company.period}
               </p>
-              <p className="mt-1 font-mono text-xs text-muted-foreground/70">
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
                 {company.duration}
               </p>
             </div>
@@ -73,10 +73,7 @@ export function CareerTimeline({
                       </p>
                       <p className="font-mono text-xs text-muted-foreground">
                         {role.period}
-                        <span className="text-muted-foreground/60">
-                          {" "}
-                          · {role.duration}
-                        </span>
+                        <span> · {role.duration}</span>
                       </p>
                     </div>
                     {role.summary && (

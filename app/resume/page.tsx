@@ -184,7 +184,7 @@ export default async function ResumePage() {
                       <p className="mt-1 text-sm text-muted-foreground">
                         {item.institution}
                       </p>
-                      <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground/80">
+                      <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
                         {item.period}
                         {item.completed && (
                           <span className="rounded-full border border-success/30 bg-success/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-success">

@@ -9,9 +9,11 @@ import type { PostView } from "@/lib/site-data";
 export function PostList({
   locale,
   posts,
+  headingLevel: Heading = "h3",
 }: {
   locale: Locale;
   posts: PostView[];
+  headingLevel?: "h2" | "h3";
 }) {
   const copy = getCopy(locale);
 
@@ -33,13 +35,13 @@ export function PostList({
             </div>
 
             <div className="min-w-0">
-              <h3 className="flex items-start gap-2 text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
+              <Heading className="flex items-start gap-2 text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
                 <span className="text-balance">{post.title}</span>
                 <ArrowUpRight
                   className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
-              </h3>
+              </Heading>
               {post.summary && (
                 <p className="mt-2 line-clamp-2 text-pretty text-[15px] leading-relaxed text-muted-foreground">
                   {post.summary}

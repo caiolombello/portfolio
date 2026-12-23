@@ -2,31 +2,35 @@
   "id": "vozena",
   "title_pt": "Vozena",
   "title_en": "Vozena",
-  "tagline_pt": "Sua voz nas chamadas, com processamento local no Linux.",
-  "tagline_en": "Your voice on calls, processed locally on Linux.",
-  "shortDescription_pt": "Processamento de voz em tempo real para o Blue Yeti no Linux, com redução de ruído RNNoise, microfone virtual e controles em uma interface Qt nativa. Disponível como preview público.",
-  "shortDescription_en": "Real-time voice processing for the Blue Yeti on Linux, with RNNoise noise reduction, a virtual microphone and controls in a native Qt interface. Available as a public preview.",
-  "description_pt": "O Vozena cria uma cadeia de filtros no PipeWire entre o Blue Yeti e o microfone virtual Yeti Processado. Redução de ruído, equalização, compressor, ganho por software e limitador são executados localmente, sem enviar áudio pela rede.\n\nA interface permite salvar perfis, ouvir a voz processada e comparar uma amostra original com a tratada. A calibração sugere ajustes que só são aplicados após confirmação. O projeto está em preview público, com validação no Fedora com Blue Yeti e verificações automatizadas no Ubuntu e Kubuntu com microfone virtual. Não oferece cancelamento de eco nem garante compatibilidade com qualquer aplicativo de reunião.",
-  "description_en": "Vozena creates a PipeWire filter chain between the Blue Yeti and the Yeti Processado virtual microphone. Noise reduction, EQ, compression, software gain and limiting run locally without sending audio over the network.\n\nThe interface lets you save profiles, listen to processed speech and compare an original sample with the processed version. Calibration suggests settings that are applied only after confirmation. The project is a public preview, validated on Fedora with a Blue Yeti and checked automatically on Ubuntu and Kubuntu with a virtual microphone. It does not provide echo cancellation or guarantee compatibility with every meeting app.",
+  "tagline_pt": "Sua voz. Menos ruído.",
+  "tagline_en": "Your voice. Less noise.",
+  "shortDescription_pt": "Tratamento de voz em tempo real para Linux: reduz o ruído do ambiente e entrega um microfone virtual pronto para reuniões, sem enviar áudio para fora.",
+  "shortDescription_en": "Real-time voice processing for Linux: it reduces background noise and gives you a virtual microphone ready for meetings, without sending audio anywhere.",
+  "description_pt": "O Vozena recebe o áudio do microfone, aplica redução de ruído, clareza, compressão e limitador e publica o resultado como um microfone virtual do PipeWire, que qualquer aplicativo de reunião pode selecionar. Perfis prontos e um assistente de calibração evitam o ajuste às cegas, e dá para comparar o som original com o tratado antes de entrar na chamada.\n\nFoi feito e validado com o Blue Yeti no Fedora com KDE Plasma. No Ubuntu, a verificação cobre testes automatizados e um microfone virtual.",
+  "description_en": "Vozena takes the microphone audio, applies noise reduction, clarity, compression and a limiter, and publishes the result as a PipeWire virtual microphone that any meeting app can select. Ready-made profiles and a calibration assistant replace guesswork, and you can compare the original sound with the processed one before joining a call.\n\nIt was built and validated with the Blue Yeti on Fedora with KDE Plasma. On Ubuntu, verification covers automated tests and a virtual microphone.",
   "highlights_pt": [
-    "Microfone virtual com processamento local em PipeWire e supressão de ruído RNNoise.",
-    "Perfis salvos, escuta ao vivo e comparação entre áudio original e processado.",
-    "Calibração com aplicação explícita dos ajustes; interface em português brasileiro."
+    "Processamento local em tempo real com RNNoise e plugins LADSPA.",
+    "Microfone virtual no PipeWire, que pode virar o padrão do sistema e voltar atrás com um clique.",
+    "Comparação entre áudio original e tratado.",
+    "Atalho global para silenciar no KDE, com indicador na tela.",
+    "Downloads verificados por SHA-256 e instalação restrita ao usuário."
   ],
   "highlights_en": [
-    "Virtual microphone with local PipeWire processing and RNNoise noise suppression.",
-    "Saved profiles, live monitoring and comparison of original and processed audio.",
-    "Calibration with explicit application of settings; interface in Brazilian Portuguese."
+    "Real-time local processing with RNNoise and LADSPA plugins.",
+    "A PipeWire virtual microphone you can make the system default, and undo in one click.",
+    "Side-by-side comparison of original and processed audio.",
+    "Global mute shortcut on KDE, with an on-screen indicator.",
+    "Downloads verified with SHA-256 and a user-only install."
   ],
+  "imageUrl": "/images/projects/vozena.webp",
+  "imageFramed": true,
   "category": "linux-desktop",
+  "status": "preview",
   "year": 2026,
   "license": "GPL-3.0-or-later",
   "technologies": [
     {
       "tech": "Python"
-    },
-    {
-      "tech": "Qt"
     },
     {
       "tech": "PySide6"
@@ -36,12 +40,15 @@
     },
     {
       "tech": "RNNoise"
+    },
+    {
+      "tech": "LADSPA"
     }
   ],
   "githubUrl": "https://github.com/caiolombello/vozena",
   "liveUrl": "https://caiolombello.github.io/vozena/",
-  "featured": true,
-  "order": 9,
-  "createdAt": "2026-10-11",
-  "updatedAt": "2026-11-01"
+  "featured": false,
+  "order": 11,
+  "updatedAt": "2026-12-20",
+  "createdAt": "2026-10-11"
 }

@@ -31,6 +31,7 @@ const model: ResumeModel = {
   ],
   certifications: [],
   trainingBadges: [],
+  projects: [],
   languages: [],
   skills: [],
   skillGroups: [
@@ -44,6 +45,7 @@ const model: ResumeModel = {
     certifications: "Certifications",
     trainingBadges: "Training badges",
     languages: "Languages",
+    projects: "Projects",
   },
 };
 
@@ -62,6 +64,7 @@ describe("renderResumeMarkdown", () => {
       trainingBadges: [
         { name: "Introduction to GitOps", issuer: "The Linux Foundation" },
       ],
+      projects: [],
       languages: [{ name: "English", level: "Professional proficiency" }],
     });
 

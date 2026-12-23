@@ -158,20 +158,36 @@ Individual JSON files for each portfolio project:
 
 ```json
 {
-  "id": "portfolio-website",
-  "title": "Portfolio Pessoal",
-  "description": "Portfolio moderno desenvolvido com Next.js 15...",
-  "image": "/images/projects/portfolio.jpg",
-  "technologies": ["Next.js", "TypeScript", "Tailwind CSS"],
-  "category": "Web Development",
-  "featured": true,
-  "github": "https://github.com/caiolombello/portfolio",
-  "demo": "https://caio.lombello.com",
-  "status": "Concluído",
-  "startDate": "2024-01-01",
-  "endDate": "2024-02-01"
+  "id": "my-project",
+  "title_pt": "Meu projeto",
+  "title_en": "My project",
+  "tagline_pt": "Uma frase curta.",
+  "tagline_en": "One short line.",
+  "shortDescription_pt": "Resumo usado nos cards.",
+  "shortDescription_en": "Summary used on cards.",
+  "description_pt": "Texto da página do projeto.",
+  "description_en": "Project page text.",
+  "highlights_pt": ["Destaque"],
+  "highlights_en": ["Highlight"],
+  "imageUrl": "/images/projects/my-project.webp",
+  "category": "cloud-automation",
+  "status": "alpha",
+  "year": 2026,
+  "license": "MIT",
+  "technologies": [{ "tech": "Go" }],
+  "githubUrl": "https://github.com/user/my-project",
+  "liveUrl": "https://example.com",
+  "featured": false,
+  "order": 20,
+  "createdAt": "2026-01-01",
+  "updatedAt": "2026-01-01"
 }
 ```
+
+- Images are 16:10 (1600x1000 WebP). Use `imageUrl_pt` and `imageUrl_en` when the interface differs per language.
+- Set `imageFramed: true` for a plain app screenshot; it appears as a window over the project palette from `components/site/project-cover.tsx`.
+- `status` and `category` labels live in `lib/locale/copy.ts`.
+- Featured projects with a `githubUrl` are also listed in the resume.
 
 ### Blog Posts (`/content/posts/`)
 

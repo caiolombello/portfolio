@@ -2,28 +2,31 @@
   "id": "falatrace",
   "title_pt": "FalaTrace",
   "title_en": "FalaTrace",
-  "tagline_pt": "Lembre o que foi decidido. Confira onde foi dito.",
-  "tagline_en": "Remember what was decided. Check where it was said.",
-  "shortDescription_pt": "Grava e transcreve chamadas no Linux, liga cada ponto do resumo ao trecho exato da gravação e entrega contexto com fonte para agentes de IA.",
-  "shortDescription_en": "Records and transcribes calls on Linux, links every summary point to the exact moment in the recording and gives AI agents context with a verifiable source.",
-  "description_pt": "O FalaTrace é um conjunto de ferramentas open source para Linux que grava as chamadas que você autorizar, transcreve com processamento local por padrão (Whisper.cpp e Ollama) e gera resumos em que cada decisão aponta para o segmento, o horário e o hash SHA-256 da gravação original. Referências aproximadas ou incertas aparecem sinalizadas para revisão.\n\nQuando um agente precisa de contexto — Claude Code, Codex ou Gemini CLI —, ele consulta o histórico pela CLI ou por um servidor MCP local e recebe só trechos limitados, marcados como dado não confiável e dentro das permissões concedidas por gravação. O FalaTrace Studio, um app desktop em Qt/QML, reúne biblioteca, vídeo, transcrição, revisão de falantes, resumo e configurações em um só lugar.",
-  "description_en": "FalaTrace is a set of open-source Linux tools that records the calls you authorize, transcribes them locally by default (Whisper.cpp and Ollama) and produces summaries in which every decision points to the segment, timestamp and SHA-256 hash of the original recording. Approximate or uncertain references are flagged for review.\n\nWhen an agent needs context — Claude Code, Codex or Gemini CLI — it queries the history through the CLI or a local MCP server and receives only bounded excerpts, labeled as untrusted data and limited to the permissions granted per recording. FalaTrace Studio, a Qt/QML desktop app, brings the library, video, transcript, speaker review, summary and settings together in one place.",
+  "tagline_pt": "Notas de reunião que apontam para a gravação.",
+  "tagline_en": "Meeting notes that point back to the recording.",
+  "shortDescription_pt": "Grava, transcreve e organiza reuniões no Linux e no macOS. A IA completa as suas anotações e cada linha que ela escreve cita o momento da gravação de onde saiu.",
+  "shortDescription_en": "Records, transcribes and organizes meetings on Linux and macOS. The AI completes your notes, and every line it writes cites the moment of the recording it came from.",
+  "description_pt": "Você faz anotações curtas durante a reunião. Depois, o FalaTrace completa o que faltou a partir da transcrição, segue o modelo escolhido (1:1, daily, postmortem e outros) e mantém separado o que você escreveu do que a IA acrescentou. Cada linha gerada leva ao trecho correspondente do áudio ou do vídeo, então dá para conferir antes de confiar.\n\nGravação, transcrição e notas rodam no computador por padrão, com Whisper.cpp e Ollama. Quando você escolhe um provedor externo, o destino aparece antes de qualquer envio. O histórico também responde perguntas com citações, reúne ações em aberto por pessoa e cliente e fica disponível para agentes como Claude Code e Codex por uma CLI ou por um servidor MCP local, com acesso concedido gravação por gravação.",
+  "description_en": "You type short notes during the meeting. Afterwards FalaTrace fills in what was missing from the transcript, follows the template you picked (1:1, stand-up, postmortem and others) and keeps your lines separate from the ones the AI added. Each generated line links to the matching moment of the audio or video, so you can check before you trust it.\n\nRecording, transcription and notes run on your computer by default, with Whisper.cpp and Ollama. When you pick an external provider, the destination is shown before anything is sent. The library also answers questions with citations, gathers open actions by person and client, and is available to agents such as Claude Code and Codex through a CLI or a local MCP server, with access granted recording by recording.",
   "highlights_pt": [
-    "Resumos rastreáveis: cada item cita segmento, horário e SHA-256 da gravação original.",
-    "Local por padrão com Whisper.cpp e Ollama; OpenAI e Gemini só entram se você configurar.",
-    "Contexto para agentes via CLI e servidor MCP local, com autorização por gravação, saldo persistente e revogação.",
-    "Detecção automática de chamadas (opt-in) para Slack, Zoom, Teams e navegadores como Chromium e Firefox.",
-    "Studio em Qt/QML com assistente de primeiro uso, revisão com desfazer e exportação em JSON, Markdown, SRT e WebVTT.",
-    "931 testes offline com mídia sintética e jornadas do Studio renderizadas no CI."
+    "Notas em que cada linha da IA cita o momento da gravação, com modelos prontos ou criados por você.",
+    "Perguntas a uma reunião, pessoa, cliente ou à biblioteca inteira, sempre com citações.",
+    "Processamento local por padrão com Whisper.cpp e Ollama; provedores externos só com escolha explícita.",
+    "Lembrete antes da reunião com o que ficou em aberto nas conversas anteriores com as mesmas pessoas.",
+    "Contexto para agentes via CLI e servidor MCP local, limitado às gravações que você liberar.",
+    "Pacotes .deb e .rpm para Linux, DMG para macOS e exportação em JSON, Markdown, SRT e WebVTT."
   ],
   "highlights_en": [
-    "Traceable summaries: every item cites the segment, timestamp and SHA-256 of the original recording.",
-    "Local by default with Whisper.cpp and Ollama; OpenAI and Gemini only when you configure them.",
-    "Context for agents through the CLI and a local MCP server, with per-recording grants, a persistent budget and revocation.",
-    "Opt-in automatic call detection for Slack, Zoom, Teams and browsers such as Chromium and Firefox.",
-    "Qt/QML Studio with a first-run assistant, undoable review and export to JSON, Markdown, SRT and WebVTT.",
-    "931 offline tests with synthetic media, plus Studio journeys rendered in CI."
+    "Notes where every AI line cites the moment of the recording, with ready-made or custom templates.",
+    "Questions about a meeting, a person, a client or the whole library, always answered with citations.",
+    "Local processing by default with Whisper.cpp and Ollama; external providers only when you choose them.",
+    "A brief before each meeting with what earlier conversations with the same people left open.",
+    "Context for agents through the CLI and a local MCP server, limited to the recordings you grant.",
+    ".deb and .rpm packages for Linux, a DMG for macOS, and export to JSON, Markdown, SRT and WebVTT."
   ],
+  "imageUrl_pt": "/images/projects/falatrace-pt.webp",
+  "imageUrl_en": "/images/projects/falatrace-en.webp",
+  "imageFramed": true,
   "category": "ai-tooling",
   "status": "alpha",
   "year": 2026,
@@ -55,9 +58,11 @@
     }
   ],
   "githubUrl": "https://github.com/caiolombello/falatrace",
-  "liveUrl": "https://caiolombello.github.io/falatrace/",
+  "liveUrl": "https://falatrace.com/",
+  "liveUrl_pt": "https://falatrace.com/",
+  "liveUrl_en": "https://falatrace.com/en/",
   "featured": true,
   "order": 1,
   "createdAt": "2026-09-30",
-  "updatedAt": "2026-10-07"
+  "updatedAt": "2026-12-22"
 }

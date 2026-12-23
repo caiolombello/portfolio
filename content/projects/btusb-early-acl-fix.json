@@ -1,0 +1,50 @@
+{
+  "id": "btusb-early-acl-fix",
+  "title_pt": "btusb early ACL fix",
+  "title_en": "btusb early ACL fix",
+  "tagline_pt": "O primeiro pacote não pode se perder.",
+  "tagline_en": "The first packet should not get lost.",
+  "shortDescription_pt": "Correção no driver Bluetooth do Linux para mouses e teclados que travam cerca de 30 segundos depois de conectar. Instala com DKMS e se reconstrói a cada kernel.",
+  "shortDescription_en": "A Linux Bluetooth driver fix for mice and keyboards that freeze about 30 seconds after connecting. Installs with DKMS and rebuilds for every kernel.",
+  "description_pt": "Meu mouse travava meio minuto depois de conectar. A causa: alguns adaptadores USB entregam o primeiro pacote de dados alguns milissegundos antes do evento que anuncia a conexão. O kernel ainda não conhece aquele identificador, descarta o pacote, e o mouse fica esperando uma resposta que nunca chega.\n\nO patch, de cerca de 90 linhas, segura esse pacote por no máximo 50 ms e o entrega logo depois do evento, na ordem certa. Antes de aplicar qualquer coisa, a instalação recompila o driver original e compara com o da distribuição. Se o código não bater, o driver de fábrica continua em uso.",
+  "description_en": "My mouse froze half a minute after connecting. The cause: some USB adapters deliver the first data packet a few milliseconds before the event that announces the connection. The kernel does not know that handle yet, drops the packet, and the mouse waits for a reply that never comes.\n\nThe patch, about 90 lines, holds that packet for at most 50 ms and delivers it right after the event, in the right order. Before applying anything, the installer rebuilds the original driver and compares it with the one from your distribution. If the source does not match, the stock driver stays in use.",
+  "highlights_pt": [
+    "Causa medida: o evento chega de 4 a 12 ms depois dos dados no Realtek RTL8852BU.",
+    "Confirmado com o Keychron M6 8K no Fedora 44.",
+    "Compara o driver recompilado com o da distribuição antes de aplicar o patch.",
+    "Script de diagnóstico que dispensa root."
+  ],
+  "highlights_en": [
+    "Measured cause: the event arrives 4 to 12 ms after the data on the Realtek RTL8852BU.",
+    "Confirmed with the Keychron M6 8K on Fedora 44.",
+    "Compares the rebuilt driver with your distribution's before applying the patch.",
+    "A diagnostic script that needs no root."
+  ],
+  "imageUrl": "/images/projects/btusb-early-acl-fix.webp",
+  "category": "linux-desktop",
+  "status": "active",
+  "year": 2026,
+  "license": "GPL-2.0",
+  "technologies": [
+    {
+      "tech": "C"
+    },
+    {
+      "tech": "Linux"
+    },
+    {
+      "tech": "Bluetooth"
+    },
+    {
+      "tech": "DKMS"
+    },
+    {
+      "tech": "Shell"
+    }
+  ],
+  "githubUrl": "https://github.com/caiolombello/btusb-early-acl-fix",
+  "featured": false,
+  "order": 13,
+  "createdAt": "2026-10-24",
+  "updatedAt": "2026-10-24"
+}

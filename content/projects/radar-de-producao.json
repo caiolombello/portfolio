@@ -4,8 +4,8 @@
   "title_en": "Radar de Produção",
   "tagline_pt": "Uma newsletter que só sai se cada afirmação tiver fonte.",
   "tagline_en": "A newsletter that only ships when every claim has a source.",
-  "shortDescription_pt": "Pipeline serverless na AWS que coleta, classifica e redige uma newsletter de engenharia de produção — e bloqueia a edição se qualquer verificação de qualidade falhar.",
-  "shortDescription_en": "A serverless AWS pipeline that collects, classifies and drafts a production-engineering newsletter — and blocks the issue if any quality gate fails.",
+  "shortDescription_pt": "Pipeline serverless na AWS que coleta, classifica e redige uma newsletter de engenharia de produção e bloqueia a edição se qualquer verificação de qualidade falhar.",
+  "shortDescription_en": "A serverless AWS pipeline that collects, classifies and drafts a production-engineering newsletter and blocks the issue if any quality gate fails.",
   "description_pt": "O Radar de Produção acompanha 96 fontes oficiais — AWS, Kubernetes, CNCF, OpenTelemetry, Prometheus, Grafana, HashiCorp, OpenAI, Anthropic e blogs de engenharia — em cinco frentes: cloud, Kubernetes e cloud native, observabilidade e SRE, segurança e depreciações, e IA aplicada a operações.\n\nO pipeline é fail-closed. Um modelo de linguagem classifica e redige com saída JSON estruturada, mas a edição só é publicada se todas as verificações passarem: cada afirmação precisa de trecho de evidência e fonte, números precisam aparecer na evidência, links são checados, itens duplicados são barrados e a taxa de falha das fontes não pode passar de 20%. As inscrições usam confirmação dupla, descadastro por token e tratamento de bounces e reclamações do SES.",
   "description_en": "Radar de Produção (“Production Radar”) follows 96 official sources — AWS, Kubernetes, CNCF, OpenTelemetry, Prometheus, Grafana, HashiCorp, OpenAI, Anthropic and engineering blogs — across five tracks: cloud, Kubernetes and cloud native, observability and SRE, security and deprecations, and AI for operations.\n\nThe pipeline is fail-closed. A language model classifies and drafts with structured JSON output, but an issue is only published when every check passes: each claim needs an evidence excerpt and a source, numbers must appear in the evidence, links are checked, duplicates are blocked and the source failure rate cannot exceed 20%. Subscriptions use double opt-in, token-based unsubscribe and SES bounce and complaint handling.",
   "highlights_pt": [
@@ -24,6 +24,7 @@
     "State in DynamoDB, artifacts in versioned, encrypted S3 and SQS queues with a dead-letter queue.",
     "Infrastructure fully in Terraform: CloudWatch alarms, GitHub OIDC with no static keys and an SCP restricting regions."
   ],
+  "imageUrl": "/images/projects/radar-de-producao.webp",
   "category": "cloud-automation",
   "status": "private",
   "year": 2026,
@@ -52,7 +53,7 @@
   ],
   "liveUrl": "/newsletter",
   "featured": true,
-  "order": 6,
+  "order": 7,
   "createdAt": "2026-08-02",
-  "updatedAt": "2026-08-28"
+  "updatedAt": "2026-11-02"
 }

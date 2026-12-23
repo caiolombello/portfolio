@@ -212,17 +212,17 @@ function TerminalCard({ locale, person, role, career, projects }: HeroProps) {
           className="h-2.5 w-2.5 rounded-full bg-[#4ade80]/80"
           aria-hidden="true"
         />
-        <span className="ml-2 flex-1 text-center text-[11px] text-zinc-500">
+        <span className="ml-2 flex-1 text-center text-[11px] text-zinc-400">
           caio@lombello: ~
         </span>
-        <span className="text-[11px] text-zinc-600">zsh</span>
+        <span className="text-[11px] text-zinc-400">zsh</span>
       </div>
 
       <div className="space-y-0.5 overflow-x-auto px-5 py-5">
         <Prompt command="whoami" />
         <p className="text-zinc-300">
           {person.name} · {role}
-          {company ? <span className="text-zinc-500"> @ {company}</span> : null}
+          {company ? <span className="text-zinc-400"> @ {company}</span> : null}
         </p>
 
         {focus && (
@@ -233,20 +233,20 @@ function TerminalCard({ locale, person, role, career, projects }: HeroProps) {
         )}
 
         <Prompt command={`ls ${copy.hero.projectsDir}`} />
-        <div className="grid grid-cols-[auto_auto_1fr] gap-x-5">
+        <div className="grid grid-cols-[auto_auto_1fr] items-center gap-x-5">
           {projects.map((project) => (
             <div key={project.id} className="contents">
               <Link
                 href={project.href}
-                className="underline-offset-4 hover:underline"
+                className="inline-flex min-h-6 items-center underline-offset-4 hover:underline"
                 style={{ color: projectTheme(project.id).accent }}
               >
                 {project.id}/
               </Link>
-              <span className="text-zinc-500">
+              <span className="text-zinc-400">
                 {(project.statusLabel ?? "").toLowerCase()}
               </span>
-              <span className="truncate text-zinc-600">
+              <span className="truncate text-zinc-400">
                 {project.technologies[0]?.toLowerCase()}
               </span>
             </div>

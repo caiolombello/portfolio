@@ -54,7 +54,7 @@ const newsletterIssueSchema = z.object({
   items: z.array(issueItemSchema).min(1).max(8),
   // Optional and never fatal: issues published before the section have no
   // field, and a malformed section must not take the whole issue down.
-  cve_section: z.unknown().transform(parseCveSection),
+  cve_section: z.unknown().optional().transform(parseCveSection),
 });
 
 const archiveSchema = z.object({
