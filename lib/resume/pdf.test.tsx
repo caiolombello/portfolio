@@ -40,6 +40,7 @@ const model: ResumeModel = {
   trainingBadges: [
     { name: "Introduction to GitOps", issuer: "The Linux Foundation" },
   ],
+  projects: [],
   languages: [{ name: "Português", level: "Nativo" }],
   skills: [],
   skillGroups: [{ category: "Cloud/Infra", items: ["AWS", "Kubernetes"] }],
@@ -51,6 +52,7 @@ const model: ResumeModel = {
     certifications: "Certificações",
     trainingBadges: "Cursos e badges",
     languages: "Idiomas",
+    projects: "Projects",
   },
 };
 

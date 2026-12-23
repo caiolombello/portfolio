@@ -15,14 +15,11 @@ import {
   Lock,
 } from "lucide-react";
 import { ContactCta } from "@/components/site/contact-cta";
-import {
-  ProjectCard,
-  StatusBadge,
-  TechList,
-} from "@/components/site/project-card";
+import { ProjectCard, TechList } from "@/components/site/project-card";
 import { ProjectCover, projectTheme } from "@/components/site/project-cover";
 import { SectionHeader } from "@/components/site/section-header";
-import { getCopy } from "@/lib/locale/copy";
+import { fill, getCopy } from "@/lib/locale/copy";
+import { formatMonthYear } from "@/lib/locale/format";
 import { getCurrentRequestLocale } from "@/lib/request-locale-server";
 
 import { generatePageMetadata } from "@/lib/site-metadata";
@@ -142,7 +139,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       : {}),
     inLanguage: locale === "pt" ? "Portuguese" : "English",
     genre: project.category,
-    ...(project.imageUrl ? { image: project.imageUrl } : {}),
+    ...(project.imageUrl
+      ? { image: new URL(project.imageUrl, siteUrl).toString() }
+      : {}),
     ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
     author: { "@type": "Person", name: person.name, url: siteUrl },
     keywords: project.technologies.join(", "),
@@ -174,7 +173,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="container pb-12 pt-8 lg:pb-16 lg:pt-12">
           <Link
             href={getLocalizedInstitutionalPath("/portfolio", locale)}
-            className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="group inline-flex min-h-8 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft
               className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
@@ -254,9 +253,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </header>
 
       <div className="container">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border shadow-[0_40px_100px_-60px_rgba(0,0,0,0.6)] sm:aspect-[16/8]">
-          <ProjectCover id={project.id} title={project.title} variant="hero" />
-          <StatusBadge project={project} className="absolute left-4 top-4" />
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border shadow-[0_40px_100px_-60px_rgba(0,0,0,0.6)] sm:rounded-3xl">
+          <ProjectCover
+            project={project}
+            alt={fill(copy.projects.screenshot, { title: project.title })}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            priority
+          />
         </div>
       </div>
 
@@ -351,17 +354,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {sourceProject.createdAt && (
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted-foreground">
-                      {locale === "en" ? "Created" : "Criado"}
+                      {copy.projects.created}
                     </dt>
-                    <dd className="text-right">{sourceProject.createdAt}</dd>
+                    <dd className="text-right">
+                      {formatMonthYear(sourceProject.createdAt, locale)}
+                    </dd>
                   </div>
                 )}
                 {sourceProject.updatedAt && (
                   <div className="flex justify-between gap-4">
                     <dt className="text-muted-foreground">
-                      {locale === "en" ? "Updated" : "Atualizado"}
+                      {copy.projects.updated}
                     </dt>
-                    <dd className="text-right">{sourceProject.updatedAt}</dd>
+                    <dd className="text-right">
+                      {formatMonthYear(sourceProject.updatedAt, locale)}
+                    </dd>
                   </div>
                 )}
               </dl>

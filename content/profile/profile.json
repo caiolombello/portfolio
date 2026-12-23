@@ -4,9 +4,9 @@
     "title": "Senior Site Reliability Engineer (SRE) | Cloud & Platform Engineering",
     "role": "Senior SRE · Cloud & Platform",
     "location": "Campinas, São Paulo, Brasil",
-    "about": "Profissional de SRE / Cloud com mais de 4 anos de experiência em DevOps, Kubernetes e automação de infraestrutura. Atuação em plataformas AWS, GitOps e ferramentas para desenvolvedores, com experiência prática em observabilidade, segurança em nuvem e resposta a incidentes em ambientes de clientes. Certificações AWS Security - Specialty e Solutions Architect - Associate.",
+    "about": "Engenheiro de SRE e cloud com mais de 4 anos de experiência em Kubernetes, AWS e automação de infraestrutura. Em ambientes de clientes, construo plataformas com Terraform, EKS e GitOps e cuido da segurança delas: SIEM, controle de saída de rede, acesso JIT, IAM de menor privilégio e resposta a incidentes. Também desenvolvo ferramentas internas e open source. Certificações AWS Security - Specialty e Solutions Architect - Associate.",
     "headline": ["Plataformas confiáveis na nuvem", "e as ferramentas para operá-las."],
-    "intro": "SRE sênior com foco em cloud e engenharia de plataforma, hoje na Opsteam. Cuido de plataformas AWS e Kubernetes, GitOps, observabilidade, segurança em nuvem e resposta a incidentes — e publico ferramentas open source para quem opera sistemas e agentes de IA.",
+    "intro": "SRE sênior na Opsteam. Construo e opero plataformas AWS e Kubernetes, da observabilidade à segurança e à resposta a incidentes. Fora do expediente, publico ferramentas open source para quem opera sistemas e agentes de IA.",
     "focus": [
       {
         "icon": "layers",
@@ -16,17 +16,17 @@
       {
         "icon": "workflow",
         "title": "GitOps & CI/CD",
-        "description": "Fluxos com Argo CD, GitHub Actions e GitLab CI — incluindo a migração de GitLab self-hosted e runners para o Amazon EKS."
+        "description": "Fluxos com Argo CD, GitHub Actions e GitLab CI, incluindo a migração de GitLab self-hosted e runners para o Amazon EKS."
       },
       {
         "icon": "activity",
         "title": "Observabilidade",
-        "description": "Grafana, Prometheus, Loki, VictoriaMetrics, CloudWatch e Alertmanager: logs centralizados entre regiões, dashboards e alertas refinados."
+        "description": "Grafana, Prometheus, Loki, VictoriaMetrics e OpenSearch: logs centralizados entre regiões, dashboards e alertas refinados."
       },
       {
         "icon": "shield",
         "title": "Segurança & incidentes",
-        "description": "IAM de menor privilégio, OIDC e SSO, Keycloak e Vault, segmentação de rede e resposta a incidentes com preservação de evidências."
+        "description": "SIEM com detecções como código, controle de saída de rede, acesso JIT e zero trust, IAM de menor privilégio e resposta a incidentes."
       }
     ]
   },
@@ -35,9 +35,9 @@
     "title": "Senior Site Reliability Engineer (SRE) | Cloud & Platform Engineering",
     "role": "Senior SRE · Cloud & Platform",
     "location": "Campinas, São Paulo, Brazil",
-    "about": "SRE / Cloud professional with 4+ years of experience in DevOps, Kubernetes and infrastructure automation. Works across AWS platforms, GitOps and developer tooling, with hands-on experience in observability, cloud security and incident response in client environments. AWS Certified Security – Specialty and Solutions Architect – Associate.",
+    "about": "SRE and cloud engineer with 4+ years of experience in Kubernetes, AWS and infrastructure automation. In client environments I build platforms with Terraform, EKS and GitOps and look after their security: SIEM, egress control, JIT access, least-privilege IAM and incident response. I also build internal and open-source tools. AWS Certified Security – Specialty and Solutions Architect – Associate.",
     "headline": ["Reliable cloud platforms", "and the tools to run them."],
-    "intro": "Senior SRE focused on cloud and platform engineering, currently at Opsteam. I run AWS and Kubernetes platforms, GitOps, observability, cloud security and incident response — and I publish open-source tools for people who run systems and AI agents.",
+    "intro": "Senior SRE at Opsteam. I build and run AWS and Kubernetes platforms, from observability to security and incident response. After hours, I publish open-source tools for people who run systems and AI agents.",
     "focus": [
       {
         "icon": "layers",
@@ -47,17 +47,17 @@
       {
         "icon": "workflow",
         "title": "GitOps & CI/CD",
-        "description": "Delivery flows with Argo CD, GitHub Actions and GitLab CI — including moving self-hosted GitLab and its runners to Amazon EKS."
+        "description": "Delivery flows with Argo CD, GitHub Actions and GitLab CI, including moving self-hosted GitLab and its runners to Amazon EKS."
       },
       {
         "icon": "activity",
         "title": "Observability",
-        "description": "Grafana, Prometheus, Loki, VictoriaMetrics, CloudWatch and Alertmanager: cross-region log centralization, dashboards and tuned alerts."
+        "description": "Grafana, Prometheus, Loki, VictoriaMetrics and OpenSearch: logs centralized across regions, dashboards and tuned alerts."
       },
       {
         "icon": "shield",
         "title": "Security & incidents",
-        "description": "Least-privilege IAM, OIDC and SSO, Keycloak and Vault, network segmentation and incident response with evidence preservation."
+        "description": "SIEM with detections as code, egress control, JIT and zero-trust access, least-privilege IAM and incident response."
       }
     ]
   },

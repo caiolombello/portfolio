@@ -32,6 +32,16 @@ export function renderResumeMarkdown(model: ResumeModel): string {
     );
   }
 
+  if (model.projects.length) {
+    lines.push(`## ${model.labels.projects}`, "");
+    for (const project of model.projects) {
+      lines.push(
+        `- **[${project.title}](${project.url}):** ${project.description}`,
+      );
+    }
+    lines.push("");
+  }
+
   lines.push(`## ${model.labels.skills}`, "");
   for (const group of model.skillGroups) {
     lines.push(`- **${group.category}:** ${group.items.join(", ")}`);

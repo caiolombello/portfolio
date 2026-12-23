@@ -8,12 +8,15 @@ describe("localized project navigation", () => {
   it.each([
     ["pt", "https://delexpress.lombello.com/sobre"],
     ["en", "https://delexpress.lombello.com/about"],
-  ] as const)("opens the DelExpress landing page in %s", async (locale, url) => {
-    const projects = await getProjects(locale);
-    expect(
-      projects.find((project) => project.id === "delexpress")?.liveUrl,
-    ).toBe(url);
-  });
+  ] as const)(
+    "opens the DelExpress landing page in %s",
+    async (locale, url) => {
+      const projects = await getProjects(locale);
+      expect(
+        projects.find((project) => project.id === "delexpress")?.liveUrl,
+      ).toBe(url);
+    },
+  );
 
   it("keeps the English project journey in English without relying on cookies", async () => {
     const projects = await getProjects("en");
@@ -25,7 +28,7 @@ describe("localized project navigation", () => {
     ).toBe("/en/newsletter");
     expect(
       projects.find((project) => project.id === "falatrace")?.liveUrl,
-    ).toBe("https://caiolombello.github.io/falatrace/");
+    ).toBe("https://falatrace.com/en/");
   });
 
   it("preserves the existing Portuguese project and newsletter URLs", async () => {

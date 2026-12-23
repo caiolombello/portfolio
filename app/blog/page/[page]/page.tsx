@@ -147,6 +147,7 @@ export default async function BlogPaginationPage({
           {visible.length > 0 ? (
             <PostList
               locale={locale}
+              headingLevel="h2"
               posts={visible.slice((pageNumber - 1) * 9, pageNumber * 9)}
             />
           ) : (

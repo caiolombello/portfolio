@@ -4,8 +4,8 @@
   "title_en": "Dotfiles",
   "tagline_pt": "Um ambiente Linux reproduzível, do shell ao Nix.",
   "tagline_en": "A reproducible Linux environment, from shell to Nix.",
-  "shortDescription_pt": "Configurações e scripts que recriam meu ambiente de desenvolvimento em Ubuntu, Pop!_OS e Fedora — com Zsh, Git multi-cliente e um perfil portátil com Nix e Home Manager.",
-  "shortDescription_en": "Configs and scripts that rebuild my development environment on Ubuntu, Pop!_OS and Fedora — with Zsh, multi-client Git and a portable Nix and Home Manager profile.",
+  "shortDescription_pt": "Configurações e scripts que recriam meu ambiente de desenvolvimento em Ubuntu, Pop!_OS e Fedora, com Zsh, Git multi-cliente e um perfil portátil com Nix e Home Manager.",
+  "shortDescription_en": "Configs and scripts that rebuild my development environment on Ubuntu, Pop!_OS and Fedora, with Zsh, multi-client Git and a portable Nix and Home Manager profile.",
   "description_pt": "Repositório com os dotfiles e scripts de bootstrap que uso para montar e migrar meu ambiente: Zsh com aliases e funções para Git, Docker, kubectl e AWS; setup completo para Ubuntu e Pop!_OS; personalização do KDE Plasma 6 no Fedora; e configurações do VS Code.\n\nA identidade Git é separada por cliente com includeIf e aliases de SSH, sem misturar contas. O perfil portable-linux traz um setup transacional em Python — plan, doctor, apply, verify e rollback —, restauração ensaiada em um HOME temporário com manifesto SHA-256 e um módulo Home Manager avaliado no CI com Nix.",
   "description_en": "The dotfiles and bootstrap scripts I use to set up and migrate my environment: Zsh with aliases and functions for Git, Docker, kubectl and AWS; a full setup for Ubuntu and Pop!_OS; KDE Plasma 6 customization on Fedora; and VS Code settings.\n\nGit identity is split per client with includeIf and SSH host aliases, so accounts never mix. The portable-linux profile adds a transactional Python setup — plan, doctor, apply, verify and rollback — rehearsed restores into a temporary HOME with a SHA-256 manifest, and a Home Manager module evaluated in CI with Nix.",
   "highlights_pt": [
@@ -22,7 +22,7 @@
     "Rehearsed restores into a temporary HOME, with a SHA-256 manifest that refuses drift.",
     "Nix flake with Home Manager evaluated for x86_64 and ARM64 in CI."
   ],
-  "imageUrl": "/images/dotfiles.webp",
+  "imageUrl": "/images/projects/dotfiles.webp",
   "category": "developer-environment",
   "status": "active",
   "year": 2025,
@@ -47,8 +47,8 @@
     }
   ],
   "githubUrl": "https://github.com/caiolombello/dotfiles",
-  "featured": true,
-  "order": 7,
+  "featured": false,
+  "order": 14,
   "createdAt": "2025-06-09",
   "updatedAt": "2026-10-03"
 }

@@ -30,6 +30,7 @@ interface Project {
   title: string;
   description: string;
   shortDescription?: string;
+  order: number;
 }
 
 interface Post {
@@ -40,6 +41,7 @@ interface Post {
 
 interface Skill {
   name: string;
+  name_en?: string;
 }
 
 // Função para carregar configuração do site
@@ -108,11 +110,12 @@ async function loadProjects(): Promise<Project[]> {
             project.shortDescription_pt ||
             project.description_en ||
             "",
+          order: project.order ?? 99,
         });
       }
     }
 
-    return projects.sort((a, b) => a.title.localeCompare(b.title));
+    return projects.sort((a, b) => a.order - b.order);
   } catch (error) {
     return [];
   }
@@ -172,60 +175,51 @@ async function generateLlmsTxt() {
 
     const baseUrl = config.site.url;
     const authorName = config.site.shortName;
-    const authorTitle = profile?.pt?.title || config.site.author;
-    const authorAbout = profile?.pt?.about || config.site.description;
+    // Este documento é em inglês
+    const authorTitle =
+      profile?.en?.title || profile?.pt?.title || config.site.author;
+    const authorAbout =
+      profile?.en?.about || profile?.pt?.about || config.site.description;
 
     // Gerar o conteúdo do llms.txt
     const projectsSection = portfolioEnabled
       ? `## Projects
 
-- [Portfolio Projects](${baseUrl}/portfolio/): Overview of all developed projects
-${projects.map((project: Project) => `- [${project.title}](${baseUrl}/portfolio/${project.id}/): ${project.shortDescription}`).join("\n")}
+- [All projects](${baseUrl}/en/portfolio): Overview with filters by category and technology
+${projects.map((project: Project) => `- [${project.title}](${baseUrl}/en/portfolio/${project.id}): ${project.shortDescription}`).join("\n")}
 
 `
       : "";
-    const content = `# ${authorName} - Professional Portfolio
+    const content = `# ${authorName}
 
-> Professional portfolio website of ${authorName}, a ${authorTitle}. The site showcases professional experience, technical articles, and contact information.
+> ${authorTitle}. ${authorAbout}
 
-This site is built with Next.js and Tailwind CSS, featuring a modern dark theme with responsive design. The site is available in multiple languages (Portuguese, English, and Spanish).
+Pages exist in Portuguese (default, no prefix) and English (under /en).
 
-## Professional Profile
+## Profile
 
-- [About Me](${baseUrl}/): ${authorAbout}
-- [Resume](${baseUrl}/resume/): Detailed professional experience, education, and technical certifications
-- [Contact](${baseUrl}/contact/): Contact information and message form
-
-## Social Networks
-
-- LinkedIn: ${config.social.linkedin}
-- GitHub: ${config.social.github}
-- Twitter: ${config.social.twitter}
-- Website: ${config.social.website}
+- [Home](${baseUrl}/en): Profile, featured projects and career summary
+- [Resume](${baseUrl}/en/resume): Experience, education, skills and certifications
+- [Resume in Markdown](${baseUrl}/resume.md): Full resume as plain text, in English
+- [Resume in Portuguese](${baseUrl}/curriculo.md): Full resume as plain text, in Portuguese
+- [Contact](${baseUrl}/en/contact): WhatsApp, email and contact form
 
 ${projectsSection}## Blog
 
-- [Blog](${baseUrl}/blog/): Technical articles about development, DevOps, cloud technologies, and software engineering
-${posts.map((post: Post) => `- [${post.title}](${baseUrl}/blog/${post.slug}/): ${post.description}`).join("\n")}
+- [Blog](${baseUrl}/en/blog): Technical articles on AWS, Kubernetes, networking and observability
+${posts.map((post: Post) => `- [${post.title}](${baseUrl}/blog/${post.slug}): ${post.description}`).join("\n")}
 
-## Technologies
+## Skills
 
-- [Technical Skills](${baseUrl}/resume/#skills): ${skills.map((skill: Skill) => skill.name).join(", ")}
-- [Certifications](${baseUrl}/resume/#certifications): Professional certifications and technical achievements
+${skills.map((skill: Skill) => skill.name_en || skill.name).join(", ")}
 
-## Contact Information
+## Contact
 
 - Email: ${config.site.email}
 - Location: ${config.site.location}
-
-## Optional
-
-- [Privacy Policy](${baseUrl}/privacy-policy/): Information about how user data is handled on the site
-- [Terms of Use](${baseUrl}/terms-of-use/): Terms and conditions for site usage
-
----
-
-This portfolio showcases the professional work and expertise of ${authorName}, demonstrating skills in modern web development, cloud technologies, and software engineering best practices.`;
+- GitHub: ${config.social.github}
+- LinkedIn: ${config.social.linkedin}
+`;
 
     return content;
   } catch (error) {

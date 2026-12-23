@@ -5,6 +5,12 @@ import { cn } from "@/lib/utils";
 import { ProjectCover } from "./project-cover";
 import { TechIcon } from "./tech-icon";
 
+const STATUS_DOT: Record<string, string> = {
+  active: "bg-success",
+  stable: "bg-success",
+  private: "bg-muted-foreground",
+};
+
 export function StatusBadge({
   project,
   className,
@@ -13,25 +19,19 @@ export function StatusBadge({
   className?: string;
 }) {
   if (!project.statusLabel) return null;
-  const dot =
-    project.status === "alpha"
-      ? "bg-amber-400"
-      : project.status === "private"
-        ? "bg-zinc-400"
-        : "bg-emerald-400";
 
   return (
     <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-white/90 backdrop-blur-md",
-        className,
-      )}
+      className={cn("inline-flex shrink-0 items-center gap-1.5", className)}
     >
       {project.status === "private" ? (
         <Lock className="h-3 w-3" aria-hidden="true" />
       ) : (
         <span
-          className={cn("h-1.5 w-1.5 rounded-full", dot)}
+          className={cn(
+            "h-1.5 w-1.5 rounded-full",
+            STATUS_DOT[project.status ?? ""] ?? "bg-primary",
+          )}
           aria-hidden="true"
         />
       )}
@@ -77,6 +77,8 @@ interface ProjectCardProps {
   project: ProjectView;
   size?: "default" | "large";
   headingLevel?: "h2" | "h3";
+  /** The card is in the first viewport. */
+  priority?: boolean;
   className?: string;
 }
 
@@ -84,6 +86,7 @@ export function ProjectCard({
   project,
   size = "default",
   headingLevel = "h3",
+  priority,
   className,
 }: ProjectCardProps) {
   const Heading = headingLevel;
@@ -106,19 +109,23 @@ export function ProjectCard({
         )}
       >
         <ProjectCover
-          id={project.id}
-          title={project.title}
-          className="transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          project={project}
+          priority={priority}
+          sizes={
+            large
+              ? "(min-width: 1280px) 700px, (min-width: 768px) 55vw, 100vw"
+              : "(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw"
+          }
+          className="transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
-        <StatusBadge project={project} className="absolute left-3 top-3" />
       </div>
 
       <div
         className={cn("flex flex-1 flex-col p-5 sm:p-6", large && "lg:p-10")}
       >
-        <p className="eyebrow">
-          {project.categoryLabel}
-          {project.year ? ` · ${project.year}` : ""}
+        <p className="eyebrow flex items-start justify-between gap-4">
+          <span>{project.categoryLabel}</span>
+          <StatusBadge project={project} />
         </p>
         <Heading
           className={cn(

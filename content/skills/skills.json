@@ -3,6 +3,7 @@
     { "name": "AWS (EKS, ECS, EC2, VPC, S3, RDS, KMS)", "category": "Cloud e infraestrutura" },
     { "name": "Oracle Cloud", "category": "Cloud e infraestrutura" },
     { "name": "DigitalOcean", "category": "Cloud e infraestrutura" },
+    { "name": "Cloudflare", "category": "Cloud e infraestrutura" },
 
     { "name": "Kubernetes", "category": "Containers e IaC" },
     { "name": "Docker", "category": "Containers e IaC" },
@@ -20,21 +21,28 @@
     { "name": "Grafana", "category": "Observabilidade" },
     { "name": "Prometheus", "category": "Observabilidade" },
     { "name": "Loki", "category": "Observabilidade" },
+    { "name": "Amazon OpenSearch", "category": "Observabilidade" },
     { "name": "VictoriaMetrics", "category": "Observabilidade" },
     { "name": "CloudWatch", "category": "Observabilidade" },
     { "name": "Alertmanager", "category": "Observabilidade" },
 
+    { "name": "SIEM", "category": "Segurança" },
+    { "name": "Amazon GuardDuty", "category": "Segurança" },
     { "name": "IAM", "category": "Segurança" },
     { "name": "OIDC", "category": "Segurança" },
     { "name": "SSO", "category": "Segurança" },
     { "name": "Keycloak", "category": "Segurança" },
     { "name": "HashiCorp Vault", "category": "Segurança" },
     { "name": "Segmentação de rede", "name_en": "Network segmentation", "category": "Segurança" },
+    { "name": "AWS Network Firewall", "category": "Segurança" },
+    { "name": "Zero trust (NetBird)", "category": "Segurança" },
+    { "name": "Acesso JIT", "name_en": "JIT access", "category": "Segurança" },
     { "name": "Resposta a incidentes", "name_en": "Incident response", "category": "Segurança" },
 
     { "name": "Python", "category": "Automação" },
     { "name": "Go (Golang)", "category": "Automação" },
     { "name": "Bash / Shell", "category": "Automação" },
+    { "name": "MCP (Model Context Protocol)", "category": "Automação" },
     { "name": "Linux", "category": "Automação" }
   ]
 }

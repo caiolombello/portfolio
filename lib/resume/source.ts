@@ -32,5 +32,6 @@ export function loadResumeModels(rootDirectory = process.cwd()) {
     skills: skillsData.skills_list,
     certifications: credentials.certifications,
     trainingBadges: credentials.trainingBadges,
+    projects: readJsonDirectory(path.join(contentDirectory, "projects")),
   });
 }
