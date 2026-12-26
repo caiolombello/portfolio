@@ -23,6 +23,7 @@ const PROJECT_THEMES: Record<string, CoverTheme> = {
   falatrace: theme("#0b1716", "#11221f", "#57d5b0", "#f4f1e9"),
   nulavio: theme("#0b1623", "#12253a", "#5fd4b1", "#eaf3f8"),
   "lombello-foundation": theme("#15211c", "#1e2d26", "#f2b431", "#f3f6f2"),
+  "lombello-site": theme("#15211c", "#1e2d26", "#f2b431", "#f3f6f2"),
   bornage: theme("#17221d", "#1f2e27", "#ff6a4d", "#f3f6f1"),
   quotalantern: theme("#0d2030", "#12293c", "#86d8ec", "#e7eef5"),
   "orla-desktop": theme("#111827", "#1b2a3a", "#69d7c2", "#edf1f9"),

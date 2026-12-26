@@ -1,0 +1,62 @@
+{
+  "id": "lombello-site",
+  "title_pt": "lombello.com",
+  "title_en": "lombello.com",
+  "tagline_pt": "A marca da LOMBELLO TECH em 3D, em uma página sem dependências.",
+  "tagline_en": "The LOMBELLO TECH mark in 3D, on a page with no dependencies.",
+  "shortDescription_pt": "Site da LOMBELLO TECH em uma tela só: a marca é montada com 610 blocos em tempo real e muda de forma quando você passa pelo título. HTML, CSS e WebGL2, sem bibliotecas.",
+  "shortDescription_en": "The LOMBELLO TECH site on a single screen: the mark is built from 610 blocks in real time and changes shape as you move over the headline. HTML, CSS and WebGL2, with no libraries.",
+  "description_pt": "A página diz o que a empresa faz, leva aos projetos e deixa um contato. O resto é a marca: um \"L\" formado por 610 blocos, que se rearranja para representar software, infraestrutura e código aberto quando o ponteiro passa por cada parte do título. No celular, o toque na cena faz a troca. No tema escuro, a base amarela vira a fonte de luz.\n\nA cena foi escrita direto em WebGL2, sem biblioteca 3D nem etapa de build. Ela só é desenhada enquanto algo muda, e perde resolução antes de perder fluidez. Sem GPU, a página mostra uma imagem parada; para quem prefere menos movimento, os blocos trocam de forma sem animação.",
+  "description_en": "The page says what the company does, leads to the projects and leaves a contact. The rest is the mark: an \"L\" made of 610 blocks that rearranges itself to represent software, infrastructure and open source as the pointer moves over each part of the headline. On a phone, tapping the scene makes the change. In the dark theme, the yellow base becomes the light source.\n\nThe scene is written directly in WebGL2, with no 3D library and no build step. It is drawn only while something changes, and gives up resolution before smoothness. Without a GPU, the page shows a still image; for people who prefer less motion, the blocks change shape without animation.",
+  "highlights_pt": [
+    "610 blocos com física de mola, desenhados em tempo real.",
+    "Cerca de 33 KB de JavaScript, sem compressão e sem dependências.",
+    "A cena para de ser desenhada quando nada muda ou a aba fica oculta.",
+    "Imagem parada quando não há GPU; sem animação com movimento reduzido.",
+    "Temas claro e escuro, em português e inglês.",
+    "Publicado no GitHub Pages direto da branch principal."
+  ],
+  "highlights_en": [
+    "610 blocks with spring physics, drawn in real time.",
+    "About 33 KB of JavaScript, uncompressed, with no dependencies.",
+    "The scene stops drawing when nothing changes or the tab is hidden.",
+    "A still image when there is no GPU; no animation with reduced motion.",
+    "Light and dark themes, in Portuguese and English.",
+    "Published on GitHub Pages straight from the main branch."
+  ],
+  "imageUrl": "/images/projects/lombello-site-pt.webp",
+  "imageUrl_pt": "/images/projects/lombello-site-pt.webp",
+  "imageUrl_en": "/images/projects/lombello-site-en.webp",
+  "imageFramed": true,
+  "category": "web",
+  "status": "active",
+  "year": 2026,
+  "technologies": [
+    {
+      "tech": "WebGL2"
+    },
+    {
+      "tech": "GLSL"
+    },
+    {
+      "tech": "JavaScript"
+    },
+    {
+      "tech": "HTML"
+    },
+    {
+      "tech": "CSS"
+    },
+    {
+      "tech": "GitHub Pages"
+    }
+  ],
+  "githubUrl": "https://github.com/lombello-tech/lombello.com",
+  "liveUrl": "https://lombello.com",
+  "liveUrl_pt": "https://lombello.com",
+  "liveUrl_en": "https://lombello.com/en/",
+  "featured": false,
+  "order": 9,
+  "createdAt": "2026-12-26",
+  "updatedAt": "2026-12-26"
+}
