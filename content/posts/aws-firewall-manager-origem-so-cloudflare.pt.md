@@ -312,6 +312,9 @@ resource "aws_fms_policy" "borda_waf" {
       webACLSource                            = "RETROFIT_EXISTING"
       optimizeUnassociatedWebACL              = true
       sampledRequestsEnabledForDefaultActions = true
+      loggingConfiguration                    = null
+      customRequestHandling                   = null
+      customResponse                          = null
     })
   }
 }
@@ -439,7 +442,7 @@ O WAF vem antes do security group, por um motivo prático: ele sabe contar sem b
 4. **Réplica do security group.** Ela só acrescenta permissão, então o risco é baixo. Depois, retire as regras abertas dos grupos da aplicação e ligue a auditoria.
 5. **Próximas OUs,** uma por vez, com o mesmo roteiro.
 
-O Network Firewall segue uma trilha separada, porque muda rotas. Comece com regras de alerta, em uma VPC de não produção.
+O Network Firewall segue uma trilha separada, porque muda rotas. Comece com regras de alerta, em uma VPC de não produção. A lista de domínios do exemplo já bloqueia, então ela é o ponto de chegada: monte-a a partir do que os alertas mostrarem.
 
 Vale manter um piloto permanente, com política e primário próprios. Uma linha errada no primário de produção chega a todas as contas. A mesma força que corrige tudo também quebra tudo.
 
@@ -491,7 +494,7 @@ O [preço de tabela](https://aws.amazon.com/firewall-manager/pricing/) é de US$
 
 Com duas ou três contas e um time só, um módulo de Terraform e uma regra do AWS Config resolvem por menos. O Firewall Manager começa a compensar quando ninguém consegue mais listar de cabeça todos os load balancers.
 
-A AWS também tem o [Network Security Manager](https://aws.amazon.com/network-security-manager/), mais novo, com rascunho e rollback de políticas. Ele cobre WAF e Shield Advanced. Como este desenho depende também de security groups e Network Firewall, fiquei no Firewall Manager.
+A AWS também tem o [Network Security Manager](https://aws.amazon.com/network-security-manager/), mais novo, com rascunho e rollback de políticas. Ele cobre WAF e Shield Advanced. Como este desenho depende também de security groups e Network Firewall, a escolha aqui é o Firewall Manager.
 
 ## Como provar que fechou
 

@@ -312,6 +312,9 @@ resource "aws_fms_policy" "edge_waf" {
       webACLSource                            = "RETROFIT_EXISTING"
       optimizeUnassociatedWebACL              = true
       sampledRequestsEnabledForDefaultActions = true
+      loggingConfiguration                    = null
+      customRequestHandling                   = null
+      customResponse                          = null
     })
   }
 }
@@ -439,7 +442,7 @@ The WAF comes before the security group for a practical reason: it can count wit
 4. **Security group replica.** It only adds permission, so the risk is low. Then remove the open rules from the application groups and turn on the audit.
 5. **The next OUs,** one at a time, with the same script.
 
-Network Firewall follows a separate track, because it changes routes. Start with alert rules, in a non-production VPC.
+Network Firewall follows a separate track, because it changes routes. Start with alert rules, in a non-production VPC. The domain list in the example already blocks, so it is the destination: build it from what the alerts show.
 
 It is worth keeping a permanent pilot, with its own policy and primary. One wrong line in the production primary reaches every account. The same force that fixes everything also breaks everything.
 
@@ -491,7 +494,7 @@ The [list price](https://aws.amazon.com/firewall-manager/pricing/) is US$100 per
 
 With two or three accounts and a single team, a Terraform module and an AWS Config rule do the job for less. Firewall Manager starts to pay off when nobody can list every load balancer from memory anymore.
 
-AWS also has [Network Security Manager](https://aws.amazon.com/network-security-manager/), which is newer and offers policy drafts and rollback. It covers WAF and Shield Advanced. Since this design also depends on security groups and Network Firewall, I stayed with Firewall Manager.
+AWS also has [Network Security Manager](https://aws.amazon.com/network-security-manager/), which is newer and offers policy drafts and rollback. It covers WAF and Shield Advanced. Since this design also depends on security groups and Network Firewall, Firewall Manager is the choice here.
 
 ## How to prove it is closed
 
