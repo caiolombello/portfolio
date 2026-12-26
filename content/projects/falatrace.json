@@ -28,7 +28,7 @@
   "imageUrl_en": "/images/projects/falatrace-en.webp",
   "imageFramed": true,
   "category": "ai-tooling",
-  "status": "alpha",
+  "status": "active",
   "year": 2026,
   "license": "MIT",
   "technologies": [

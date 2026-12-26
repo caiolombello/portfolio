@@ -1,0 +1,57 @@
+{
+  "id": "lombello-foundation",
+  "title_pt": "lombello-foundation",
+  "title_en": "lombello-foundation",
+  "tagline_pt": "Contas e rede na AWS, com o preço antes de ligar.",
+  "tagline_en": "AWS accounts and network, priced before you turn them on.",
+  "shortDescription_pt": "Base de AWS em Terraform para organizações pequenas: contas criadas por pull request, saída IPv6 sem cobrança por hora como padrão e serviços pagos só quando você pede.",
+  "shortDescription_en": "An AWS foundation in Terraform for small organizations: accounts created by pull request, IPv6 egress with no hourly charge by default, and paid services only when you ask for them.",
+  "description_pt": "Um pedido curto no Git descreve a conta: responsável, orçamento, regiões e, se fizer falta, uma VPC. A rede sai de quatro escolhas independentes (modo de IP, topologia, entrada e saída), e uma combinação inválida falha no plan, com o motivo. O custo de cada opção aparece antes, por região e por tempo ligado, a partir da tabela pública de preços da AWS. Quando a AWS não publica um preço, a resposta é \"desconhecido\", e não zero.\n\nO projeto separa o que rodou do que só tem teste. O bucket de estado, a conta sandbox com seus limites e a configuração inicial de segurança já rodaram na AWS. O hub de rede rodou em um laboratório de uma conta, na Virgínia, em 26 de dezembro de 2026, e foi destruído em seguida. A criação de contas por pull request, a quarentena de VPCs novas e o laboratório no Chile e em São Paulo ainda só têm testes offline. É um projeto da LOMBELLO TECH.",
+  "description_en": "A short request in Git describes the account: owner, budget, Regions and, if needed, a VPC. The network comes from four independent choices (IP mode, topology, ingress and egress), and an invalid combination fails at plan time with a reason. The cost of each option is shown first, by Region and by time on, from the public AWS price list. When AWS publishes no price, the answer is \"unknown\", not zero.\n\nThe project keeps what ran apart from what only has tests. The state bucket, the sandbox account with its limits and the initial security settings have run on AWS. The network hub ran in a single-account lab in N. Virginia on 26 December 2026, and was destroyed afterwards. Creating accounts by pull request, the quarantine for new VPCs and the lab in Chile and São Paulo still have offline tests only. It is a LOMBELLO TECH project.",
+  "highlights_pt": [
+    "VPC padrão sem cobrança por hora; NAT gateway e Transit Gateway só entram quando você pede.",
+    "180 combinações de rede avaliadas pelo Terraform, com o motivo de cada recusa.",
+    "Produção e não produção não se alcançam pelo hub; as duas chegam aos serviços compartilhados.",
+    "Laboratório descartável com limite de tempo e de custo: 87 recursos criados, testados com tráfego real e destruídos.",
+    "Estimativas para Virgínia, Chile e São Paulo, ainda não comparadas com uma fatura.",
+    "Checagens locais que não exigem conta na AWS."
+  ],
+  "highlights_en": [
+    "A default VPC with no hourly charge; NAT gateways and Transit Gateway only when you ask.",
+    "180 network combinations evaluated by Terraform, each refusal with its reason.",
+    "Prod and nonprod do not reach each other through the hub; both reach shared services.",
+    "A disposable lab with time and cost limits: 87 resources created, tested with real traffic and destroyed.",
+    "Estimates for N. Virginia, Chile and São Paulo, not yet compared with a bill.",
+    "Local checks that need no AWS account."
+  ],
+  "imageUrl": "/images/projects/lombello-foundation.webp",
+  "category": "cloud-automation",
+  "status": "early",
+  "year": 2026,
+  "license": "Apache-2.0",
+  "technologies": [
+    {
+      "tech": "Terraform"
+    },
+    {
+      "tech": "AWS"
+    },
+    {
+      "tech": "Control Tower"
+    },
+    {
+      "tech": "AFT"
+    },
+    {
+      "tech": "Transit Gateway"
+    },
+    {
+      "tech": "Python"
+    }
+  ],
+  "githubUrl": "https://github.com/lombello-tech/lombello-foundation",
+  "featured": false,
+  "order": 8,
+  "createdAt": "2026-12-26",
+  "updatedAt": "2026-12-26"
+}
