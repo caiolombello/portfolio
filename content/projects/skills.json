@@ -22,7 +22,7 @@
     "Prune script that removes only stale links pointing into the repo, preserving external installs.",
     "Works with Claude Code, Codex CLI, OpenCode, Kiro, Gemini and any agent that reads SKILL.md."
   ],
-  "imageUrl": "/images/projects/skills.webp",
+  "imageUrl": "/images/projects/skills-shelf.webp",
   "category": "ai-tooling",
   "status": "active",
   "year": 2026,
