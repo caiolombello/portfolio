@@ -40,6 +40,15 @@ export function getLocalizedInstitutionalPath(
     : `/en${pathWithoutEnglishPrefix}`;
 }
 
+/**
+ * Route that renders a URL. English posts are served at /blog/<slug>.en by a
+ * page under /en/blog, and `usePathname` reports that route in the prerendered
+ * HTML but the URL in the browser.
+ */
+export function getRoutePathname(pathname: string): string {
+  return /^\/blog\/[^/]+\.en$/.test(pathname) ? `/en${pathname}` : pathname;
+}
+
 export function getMainNavigationItems(
   translate: (key: string) => string,
   { portfolioEnabled }: MainNavigationOptions,

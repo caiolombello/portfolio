@@ -242,7 +242,7 @@ This image will be automatically used in:
 The site uses Tailwind CSS. You can customize:
 
 - **Colors:** Update theme colors in `tailwind.config.ts`
-- **Fonts:** Modify font imports in `app/layout.tsx`
+- **Fonts:** Modify font imports in `components/site/site-document.tsx`
 - **Components:** Edit component styles in `/components`
 
 ### Integrations

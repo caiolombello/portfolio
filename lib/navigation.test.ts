@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getLocalizedInstitutionalPath,
   getMainNavigationItems,
+  getRoutePathname,
 } from "./navigation";
 
 const translate = (key: string) => key;
@@ -69,5 +70,17 @@ describe("getLocalizedInstitutionalPath", () => {
     expect(getLocalizedInstitutionalPath("/en/portfolio/falatrace", "pt")).toBe(
       "/portfolio/falatrace",
     );
+  });
+});
+
+describe("getRoutePathname", () => {
+  it("maps English post URLs to the route that renders them", () => {
+    expect(getRoutePathname("/blog/post.en")).toBe("/en/blog/post.en");
+    expect(getRoutePathname("/en/blog/post.en")).toBe("/en/blog/post.en");
+  });
+
+  it("keeps other URLs", () => {
+    expect(getRoutePathname("/blog/post.pt")).toBe("/blog/post.pt");
+    expect(getRoutePathname("/blog/page/2")).toBe("/blog/page/2");
   });
 });

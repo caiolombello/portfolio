@@ -14,7 +14,10 @@ import {
 import { useLanguage } from "@/contexts/language-context";
 import { getCopy } from "@/lib/locale/copy";
 import { cn } from "@/lib/utils";
-import { getLocalizedInstitutionalPath } from "@/lib/navigation";
+import {
+  getLocalizedInstitutionalPath,
+  getRoutePathname,
+} from "@/lib/navigation";
 import { ProfileAvatar } from "./profile-avatar";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageMenu, useSwitchLanguage } from "./language-menu";
@@ -26,7 +29,7 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({ name, role, photo }: SiteHeaderProps) {
-  const pathname = usePathname();
+  const pathname = getRoutePathname(usePathname());
   const { language } = useLanguage();
   const copy = getCopy(language);
   const locale = language === "pt" ? "pt" : "en";
@@ -153,7 +156,7 @@ function MobileNav({
   name: string;
   photo: string;
 }) {
-  const pathname = usePathname();
+  const pathname = getRoutePathname(usePathname());
   const { language, switchTo } = useSwitchLanguage();
   const copy = getCopy(language);
 
