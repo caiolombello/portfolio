@@ -21,35 +21,7 @@ O favicon é gerado automaticamente usando sua foto de perfil:
 /api/favicon?size=180&format=png # Apple touch icon
 ```
 
-### 2. **Componente de Imagem Otimizado**
-
-**Componente**: `components/ui/optimized-image.tsx`
-
-#### Características:
-- ✅ **Loading states** com skeleton animado
-- ✅ **Error handling** com placeholder visual
-- ✅ **Blur placeholder** automático
-- ✅ **Responsive images** com sizes otimizados
-- ✅ **Format selection** (AVIF, WebP, JPEG, PNG)
-- ✅ **Quality control** por imagem
-- ✅ **Lazy loading** por padrão
-
-#### Uso:
-```tsx
-import OptimizedImage from '@/components/ui/optimized-image';
-
-<OptimizedImage
-  src="/images/project.jpg"
-  alt="Descrição"
-  width={800}
-  height={600}
-  quality={90}
-  placeholder="blur"
-  priority={false} // Para above-the-fold content, use true
-/>
-```
-
-### 3. **Script de Otimização Automática**
+### 2. **Script de Otimização Automática**
 
 **Script**: `scripts/optimize-images.mjs`
 
@@ -176,19 +148,6 @@ const QUALITY_SETTINGS = {
   jpeg: 90,  // Conservador
   png: 95    // Lossless
 };
-```
-
-### Personalizar Componente:
-
-```tsx
-// Tamanhos responsivos customizados
-<OptimizedImage
-  src="/images/hero.jpg"
-  alt="Hero image"
-  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 50vw"
-  quality={95}
-  priority={true} // Para hero images
-/>
 ```
 
 ## 🚨 Troubleshooting
