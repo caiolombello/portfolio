@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check, Loader2, LogOut } from "lucide-react";
 
-import { buildNewsletterApiEndpoint } from "@/lib/newsletter";
+import { buildNewsletterApiEndpoint } from "@/lib/newsletter-api";
 
 type TokenActionKind = "confirm" | "unsubscribe";
 type Status = "idle" | "submitting" | "success" | "error";

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  buildNewsletterApiEndpoint,
   parseNewsletterArchive,
   parseNewsletterIssue,
   parseNewsletterStatus,
 } from "./newsletter";
+import { buildNewsletterApiEndpoint } from "./newsletter-api";
 
 describe("newsletter API contracts", () => {
   it("normalizes the API base URL without duplicating separators", () => {

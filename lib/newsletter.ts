@@ -1,9 +1,11 @@
 import { z } from "zod";
 
+import {
+  buildNewsletterApiEndpoint,
+  getNewsletterApiUrl,
+} from "./newsletter-api";
 import { parseCveSection } from "./newsletter-cve";
 
-const DEFAULT_NEWSLETTER_API_URL =
-  "https://ryvtguwxbf.execute-api.us-east-1.amazonaws.com";
 const ISSUE_ID_PATTERN = /^\d{4}-W\d{2}$/;
 
 const httpsUrl = z
@@ -68,34 +70,6 @@ const newsletterStatusSchema = z.object({
 export type NewsletterIssueSummary = z.infer<typeof issueSummarySchema>;
 export type NewsletterIssue = z.infer<typeof newsletterIssueSchema>;
 export type NewsletterStatus = z.infer<typeof newsletterStatusSchema>;
-
-export function getNewsletterApiUrl(): string {
-  const configuredUrl =
-    process.env.RADAR_API_URL ??
-    process.env.NEXT_PUBLIC_RADAR_API_URL ??
-    DEFAULT_NEWSLETTER_API_URL;
-  const parsed = new URL(configuredUrl);
-  if (
-    parsed.protocol !== "https:" ||
-    parsed.username ||
-    parsed.password ||
-    parsed.search ||
-    parsed.hash
-  ) {
-    throw new Error("RADAR API URL must be a credential-free HTTPS URL");
-  }
-  return parsed.toString().replace(/\/$/, "");
-}
-
-export function buildNewsletterApiEndpoint(
-  baseUrl: string,
-  path: string,
-): string {
-  if (!path.startsWith("/") || path.startsWith("//")) {
-    throw new Error("Newsletter API path must be absolute");
-  }
-  return `${baseUrl.replace(/\/$/, "")}${path}`;
-}
 
 export function parseNewsletterArchive(
   value: unknown,

@@ -4,7 +4,7 @@ import { useCallback, useState, type FormEvent } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 
 import { TurnstileWidget } from "@/components/turnstile-widget";
-import { buildNewsletterApiEndpoint } from "@/lib/newsletter";
+import { buildNewsletterApiEndpoint } from "@/lib/newsletter-api";
 
 const TURNSTILE_SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "0x4AAAAAAED3JUNqSRzUPVFs";
