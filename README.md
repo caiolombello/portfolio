@@ -95,20 +95,19 @@ Open [http://localhost:3000](http://localhost:3000) to see your portfolio.
 
 ```
 portfolio/
-├── app/                    # Next.js 16 App Router
+├── app/                    # Next.js 16 App Router (static pages)
+│   ├── (pt)/              # Portuguese pages and root layout, served at /
+│   ├── en/                # English pages and root layout, served at /en
 │   ├── api/               # API routes
-│   ├── blog/              # Blog pages + OG images
-│   ├── contact/           # Contact page + OG image
-│   ├── portfolio/         # Portfolio pages + OG images
-│   └── resume/            # Resume page + OG image
+│   └── */opengraph-image.tsx # OG images of the Portuguese pages
 ├── components/            # React components
+│   └── site/pages/        # Page content shared by both languages
 ├── config/                # Site configuration
 │   ├── site.json          # Main config file
 │   └── site.json.template # Template for new users
 ├── content/               # Your content (JSON/Markdown)
 ├── hooks/                 # Custom React hooks
 ├── lib/                   # Utility functions
-├── proxy.ts               # Request proxy (redirects)
 ├── scripts/               # Build & automation scripts
 │   ├── setup.sh           # Interactive setup wizard
 │   ├── sync-linkedin.ts   # LinkedIn experience/education sync
@@ -168,7 +167,7 @@ You can also run it manually: `npm run sync-linkedin`
 ### Styling
 
 - **Colors**: Edit CSS variables in `app/globals.css` (gold accent uses WCAG AA compliant values)
-- **Fonts**: Modify `app/layout.tsx`
+- **Fonts**: Modify `components/site/site-document.tsx`
 - **Components**: Customize in `/components`
 
 ### Images

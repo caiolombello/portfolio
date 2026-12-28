@@ -102,6 +102,8 @@ const nextConfig = {
 
   // Enable experimental features
   experimental: {
+    // Static 404 page: with two root layouts there is no shared one to use.
+    globalNotFound: true,
     serverActions: {
       allowedOrigins: ["localhost:3000", "192.168.15.2:3000"],
     },
@@ -119,9 +121,26 @@ const nextConfig = {
 
   // Redirects configuration
   redirects: async () => {
-    return [];
+    // The first page of each list lives at the section root.
+    return ["/blog", "/en/blog", "/portfolio", "/en/portfolio"].map((path) => ({
+      source: `${path}/page/1`,
+      destination: path,
+      permanent: false,
+    }));
   },
 
+  // English posts keep their /blog/<slug>.en URL but are rendered by the
+  // English root layout. Their opengraph-image is not rewritten.
+  rewrites: async () => {
+    return {
+      beforeFiles: [
+        {
+          source: "/blog/:slug([^/]+\\.en)",
+          destination: "/en/blog/:slug",
+        },
+      ],
+    };
+  },
 };
 
 if (userConfig) {

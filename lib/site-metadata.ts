@@ -76,7 +76,8 @@ export async function generateSiteMetadata(locale: SiteLocale = "pt"): Promise<M
   const localizedHomePath = getLocalizedInstitutionalPath("/", locale);
   const socialImage = {
     url: new URL(`${localizedHomePath === "/" ? "" : localizedHomePath}/opengraph-image`, config.site.url).toString(),
-    width: 1200, height: 630, alt: siteTitle,
+    width: 1200, height: 630, type: "image/png",
+    alt: "Caio Barbieri — Senior SRE · Cloud & Platform Engineering",
   };
 
   return {
