@@ -31,13 +31,6 @@ const nextConfig = {
 
   // Enable Turbopack configuration
   turbopack: {
-    // Configure loaders for SVG and other file types
-    rules: {
-      "*.svg": {
-        loaders: ["@svgr/webpack"],
-        as: "*.js",
-      },
-    },
     // Configure resolve aliases for common paths
     resolveAlias: {
       "@": ".",

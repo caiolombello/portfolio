@@ -28,14 +28,6 @@ export default defineConfig([
       "prefer-const": "warn",
     },
   },
-  {
-    files: ["components/ui/chart.tsx"],
-    rules: { "@typescript-eslint/no-unused-vars": "off" },
-  },
-  {
-    files: ["lib/logger.ts", "lib/performance.ts"],
-    rules: { "no-console": "off" },
-  },
   globalIgnores([
     ".next/**",
     "out/**",

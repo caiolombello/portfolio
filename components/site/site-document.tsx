@@ -18,7 +18,6 @@ import {
 import { getDictionary } from "@/app/i18n";
 import type { SiteLocale } from "@/lib/request-locale";
 import { getProfileData } from "@/lib/data";
-import { ProfileProvider } from "@/contexts/profile-context";
 import { getCopy } from "@/lib/locale/copy";
 import { getPerson } from "@/lib/site-data";
 
@@ -139,23 +138,21 @@ export async function SiteDocument({
             initialDictionary={dictionary}
             initialLanguage={locale}
           >
-            <ProfileProvider profile={profile}>
-              <div className="relative flex min-h-screen flex-col">
-                <SiteHeader
-                  name={person.name}
-                  role={role}
-                  photo={person.photo}
-                />
-                <main
-                  id="conteudo"
-                  className="flex-1 focus:outline-none"
-                  tabIndex={-1}
-                >
-                  {children}
-                </main>
-                <SiteFooter locale={locale} person={person} role={role} />
-              </div>
-            </ProfileProvider>
+            <div className="relative flex min-h-screen flex-col">
+              <SiteHeader
+                name={person.name}
+                role={role}
+                photo={person.photo}
+              />
+              <main
+                id="conteudo"
+                className="flex-1 focus:outline-none"
+                tabIndex={-1}
+              >
+                {children}
+              </main>
+              <SiteFooter locale={locale} person={person} role={role} />
+            </div>
             <Toaster />
           </LanguageProvider>
         </ThemeProvider>
