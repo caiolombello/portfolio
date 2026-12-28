@@ -28,9 +28,7 @@ const pt = {
     names: { pt: "Português", en: "English", es: "Español" },
   },
   hero: {
-    available: "Disponível para novos projetos",
     ctaProjects: "Ver projetos",
-    ctaWhatsapp: "Chamar no WhatsApp",
     ctaResume: "Currículo",
     focusFile: "foco.txt",
     projectsDir: "~/projetos",
@@ -75,8 +73,8 @@ const pt = {
     eyebrow: "Contato",
     title: "Vamos conversar?",
     description:
-      "Tem um desafio de plataforma, nuvem ou observabilidade — ou quer trocar ideia sobre algum projeto? Me chame no WhatsApp ou por e-mail.",
-    whatsapp: "Chamar no WhatsApp",
+      "Quer trocar ideia sobre plataforma, nuvem ou observabilidade? Me escreva.",
+    message: "Enviar mensagem",
     email: "Enviar e-mail",
     whatsappMessage: "Olá, Caio! Vim pelo seu portfólio.",
   },
@@ -178,7 +176,7 @@ const pt = {
     eyebrow: "Contato",
     title: "Vamos conversar",
     description:
-      "Projetos, consultoria, oportunidades ou uma boa conversa sobre infraestrutura. Escolha o canal que for melhor para você.",
+      "Para conversar sobre infraestrutura, confiabilidade ou open source.",
     whatsapp: "WhatsApp",
     email: "E-mail",
     linkedin: "LinkedIn",
@@ -250,9 +248,7 @@ const en: Copy = {
     names: { pt: "Português", en: "English", es: "Español" },
   },
   hero: {
-    available: "Available for new projects",
     ctaProjects: "View projects",
-    ctaWhatsapp: "Message on WhatsApp",
     ctaResume: "Resume",
     focusFile: "focus.txt",
     projectsDir: "~/projects",
@@ -297,8 +293,8 @@ const en: Copy = {
     eyebrow: "Contact",
     title: "Let's talk?",
     description:
-      "Got a platform, cloud or observability challenge — or want to chat about one of the projects? Reach me on WhatsApp or by email.",
-    whatsapp: "Message on WhatsApp",
+      "Want to talk about platforms, cloud or observability? Write to me.",
+    message: "Send a message",
     email: "Send an email",
     whatsappMessage: "Hi Caio! I found you through your portfolio.",
   },
@@ -400,7 +396,7 @@ const en: Copy = {
     eyebrow: "Contact",
     title: "Let's talk",
     description:
-      "Projects, consulting, opportunities or a good conversation about infrastructure. Pick whichever channel works best for you.",
+      "For a conversation about infrastructure, reliability or open source.",
     whatsapp: "WhatsApp",
     email: "Email",
     linkedin: "LinkedIn",
@@ -469,9 +465,7 @@ const es: Copy = {
     names: { pt: "Português", en: "English", es: "Español" },
   },
   hero: {
-    available: "Disponible para nuevos proyectos",
     ctaProjects: "Ver proyectos",
-    ctaWhatsapp: "Escribir por WhatsApp",
     ctaResume: "Currículum",
     focusFile: "foco.txt",
     projectsDir: "~/proyectos",
@@ -516,8 +510,8 @@ const es: Copy = {
     eyebrow: "Contacto",
     title: "¿Hablamos?",
     description:
-      "¿Tienes un desafío de plataforma, nube u observabilidad — o quieres conversar sobre algún proyecto? Escríbeme por WhatsApp o por correo.",
-    whatsapp: "Escribir por WhatsApp",
+      "¿Quieres conversar sobre plataformas, nube u observabilidad? Escríbeme.",
+    message: "Enviar mensaje",
     email: "Enviar correo",
     whatsappMessage: "¡Hola, Caio! Vengo de tu portafolio.",
   },
@@ -619,7 +613,7 @@ const es: Copy = {
     eyebrow: "Contacto",
     title: "Hablemos",
     description:
-      "Proyectos, consultoría, oportunidades o una buena conversación sobre infraestructura. Elige el canal que prefieras.",
+      "Para conversar sobre infraestructura, confiabilidad u open source.",
     whatsapp: "WhatsApp",
     email: "Correo",
     linkedin: "LinkedIn",

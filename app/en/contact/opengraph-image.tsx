@@ -8,8 +8,7 @@ export default function Image() {
   return createOgImage({
     eyebrow: "Contact",
     title: "Let's talk about platforms that need to last.",
-    description:
-      "Professional opportunities, platform challenges and a second perspective on reliability.",
+    description: "Infrastructure, reliability and open source.",
     tags: ["DevOps", "SRE", "Cloud Native"],
     path: "/en/contact",
   });

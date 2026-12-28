@@ -77,7 +77,6 @@ export function SiteHeader({ name, role, photo }: SiteHeaderProps) {
           <ProfileAvatar
             src={photo}
             size={36}
-            status
             priority
             className="transition-transform duration-300 group-hover:scale-105"
           />
@@ -175,7 +174,7 @@ function MobileNav({
       >
         <div className="flex h-16 items-center justify-between border-b border-border/70 px-5">
           <SheetTitle className="flex items-center gap-3 text-base">
-            <ProfileAvatar src={photo} size={32} status />
+            <ProfileAvatar src={photo} size={32} />
             {name}
           </SheetTitle>
           <SheetClose

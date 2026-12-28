@@ -1,6 +1,8 @@
-import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { Github, Linkedin, Mail } from "lucide-react";
 import type { Locale } from "@/app/i18n/settings";
 import { getCopy } from "@/lib/locale/copy";
+import { getLocalizedInstitutionalPath } from "@/lib/navigation";
 import type { Person } from "@/lib/site-data";
 import { CopyButton } from "./copy-button";
 
@@ -42,30 +44,21 @@ export function ContactCta({
           </div>
 
           <div className="flex flex-col gap-3">
-            <a
-              href={person.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={getLocalizedInstitutionalPath(
+                "/contact",
+                locale === "pt" ? "pt" : "en",
+              )}
               className="group flex items-center justify-between gap-4 rounded-2xl bg-primary px-5 py-4 text-primary-foreground shadow-[0_12px_32px_-16px_hsl(var(--primary))] transition-[filter,transform] hover:brightness-105 active:scale-[0.99]"
             >
-              <span className="flex items-center gap-3">
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                <span className="flex flex-col leading-tight">
-                  <span className="font-semibold">
-                    {copy.contactCta.whatsapp}
-                  </span>
-                  <span className="font-mono text-xs opacity-75">
-                    {person.phone}
-                  </span>
-                </span>
-              </span>
+              <span className="font-semibold">{copy.contactCta.message}</span>
               <span
                 aria-hidden="true"
                 className="transition-transform group-hover:translate-x-1"
               >
                 →
               </span>
-            </a>
+            </Link>
 
             <div className="flex items-center gap-2 rounded-2xl border bg-background/70 py-2 pl-5 pr-2 backdrop-blur">
               <Mail
