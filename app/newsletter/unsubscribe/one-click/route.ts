@@ -1,7 +1,7 @@
 import {
   buildNewsletterApiEndpoint,
   getNewsletterApiUrl,
-} from "@/lib/newsletter";
+} from "@/lib/newsletter-api";
 
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{32,256}$/;
 

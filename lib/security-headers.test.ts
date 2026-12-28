@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getNewsletterApiUrl } from "./newsletter-api";
 import { SECURITY_HEADERS } from "./security-headers.mjs";
 
 const headers = Object.fromEntries(
@@ -11,14 +12,17 @@ describe("security headers", () => {
     expect(headers["Access-Control-Allow-Methods"]).toBeUndefined();
   });
 
-  it("ships a report-only CSP for the site's explicit integrations", () => {
-    const csp = headers["Content-Security-Policy-Report-Only"];
+  it("enforces a CSP for the site's explicit integrations", () => {
+    const csp = headers["Content-Security-Policy"];
 
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("https://challenges.cloudflare.com");
     expect(csp).toContain("https://formspree.io");
     expect(csp).toContain("https://giscus.app");
     expect(csp).toContain("https://*.vercel-insights.com");
+    expect(csp).toContain("https://static.cloudflareinsights.com");
+    expect(csp).toContain(new URL(getNewsletterApiUrl()).origin);
+    expect(csp).not.toContain("'unsafe-eval'");
   });
 
   it("disables browser capabilities the portfolio does not use", () => {

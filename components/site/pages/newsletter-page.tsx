@@ -9,11 +9,11 @@ import {
 } from "@/lib/newsletter-seo";
 import { generateJsonLd, generatePageMetadata } from "@/lib/site-metadata";
 import {
-  getNewsletterApiUrl,
   loadNewsletterArchive,
   loadNewsletterStatus,
   type NewsletterIssueSummary,
 } from "@/lib/newsletter";
+import { getNewsletterApiUrl } from "@/lib/newsletter-api";
 
 export function getNewsletterMetadata(locale: SiteLocale): Promise<Metadata> {
   const copy = getNewsletterSeoCopy(locale);

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MailMinus } from "lucide-react";
 
 import NewsletterTokenActionForm from "@/components/newsletter/token-action-form";
-import { getNewsletterApiUrl } from "@/lib/newsletter";
+import { getNewsletterApiUrl } from "@/lib/newsletter-api";
 
 export const metadata: Metadata = {
   title: "Descadastrar | Radar de Produção",
