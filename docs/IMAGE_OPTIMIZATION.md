@@ -58,9 +58,6 @@ O favicon é gerado automaticamente usando sua foto de perfil:
 ```bash
 # Otimizar todas as imagens manualmente
 npm run optimize-images
-
-# Otimização automática no build
-npm run build  # Executa optimize-images automaticamente
 ```
 
 ## ⚙️ Configuração do Next.js
