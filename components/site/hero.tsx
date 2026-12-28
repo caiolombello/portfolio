@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  FileText,
-  Github,
-  Linkedin,
-  Mail,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import type { Locale } from "@/app/i18n/settings";
 import { fill, getCopy } from "@/lib/locale/copy";
 import { formatMonthYear } from "@/lib/locale/format";
@@ -38,22 +31,13 @@ export function Hero({ locale, person, role, career, projects }: HeroProps) {
       </div>
 
       <div className="container pb-12 pt-10 sm:pt-16 lg:pb-16 lg:pt-20">
-        <div className="animate-enter flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-success/25 bg-success/10 px-3 py-1 text-xs font-medium text-success">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-            </span>
-            {copy.hero.available}
-          </span>
-          <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-            {city}, BR · UTC−3
-          </span>
-        </div>
+        <p className="animate-enter font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          {city}, BR · UTC−3
+        </p>
 
         <h1 className="mt-8 max-w-5xl">
           <span className="animate-enter flex items-center gap-4 [--enter-delay:60ms]">
-            <ProfileAvatar src={person.photo} size={72} status priority />
+            <ProfileAvatar src={person.photo} size={72} priority />
             <span className="flex min-w-0 flex-col gap-1">
               <span className="text-xl font-semibold tracking-tight sm:text-2xl">
                 {person.name}
@@ -93,18 +77,16 @@ export function Hero({ locale, person, role, career, projects }: HeroProps) {
                   aria-hidden="true"
                 />
               </Link>
-              <a
-                href={person.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={getLocalizedInstitutionalPath(
+                  "/contact",
+                  locale === "pt" ? "pt" : "en",
+                )}
                 className="inline-flex h-11 items-center gap-2 rounded-full border bg-card/70 px-5 text-sm font-semibold backdrop-blur transition-colors hover:border-foreground/25 hover:bg-accent"
               >
-                <MessageCircle
-                  className="h-4 w-4 text-success"
-                  aria-hidden="true"
-                />
-                {copy.hero.ctaWhatsapp}
-              </a>
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                {copy.nav.contact}
+              </Link>
               <Link
                 href={getLocalizedInstitutionalPath(
                   "/resume",

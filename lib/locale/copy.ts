@@ -28,9 +28,7 @@ const pt = {
     names: { pt: "Português", en: "English", es: "Español" },
   },
   hero: {
-    available: "Disponível para novos projetos",
     ctaProjects: "Ver projetos",
-    ctaWhatsapp: "Chamar no WhatsApp",
     ctaResume: "Currículo",
     focusFile: "foco.txt",
     projectsDir: "~/projetos",
@@ -178,7 +176,7 @@ const pt = {
     eyebrow: "Contato",
     title: "Vamos conversar",
     description:
-      "Projetos, consultoria, oportunidades ou uma boa conversa sobre infraestrutura. Escolha o canal que for melhor para você.",
+      "Para conversar sobre infraestrutura, confiabilidade ou open source.",
     whatsapp: "WhatsApp",
     email: "E-mail",
     linkedin: "LinkedIn",
@@ -250,9 +248,7 @@ const en: Copy = {
     names: { pt: "Português", en: "English", es: "Español" },
   },
   hero: {
-    available: "Available for new projects",
     ctaProjects: "View projects",
-    ctaWhatsapp: "Message on WhatsApp",
     ctaResume: "Resume",
     focusFile: "focus.txt",
     projectsDir: "~/projects",
@@ -400,7 +396,7 @@ const en: Copy = {
     eyebrow: "Contact",
     title: "Let's talk",
     description:
-      "Projects, consulting, opportunities or a good conversation about infrastructure. Pick whichever channel works best for you.",
+      "For a conversation about infrastructure, reliability or open source.",
     whatsapp: "WhatsApp",
     email: "Email",
     linkedin: "LinkedIn",
@@ -469,9 +465,7 @@ const es: Copy = {
     names: { pt: "Português", en: "English", es: "Español" },
   },
   hero: {
-    available: "Disponible para nuevos proyectos",
     ctaProjects: "Ver proyectos",
-    ctaWhatsapp: "Escribir por WhatsApp",
     ctaResume: "Currículum",
     focusFile: "foco.txt",
     projectsDir: "~/proyectos",
@@ -619,7 +613,7 @@ const es: Copy = {
     eyebrow: "Contacto",
     title: "Hablemos",
     description:
-      "Proyectos, consultoría, oportunidades o una buena conversación sobre infraestructura. Elige el canal que prefieras.",
+      "Para conversar sobre infraestructura, confiabilidad u open source.",
     whatsapp: "WhatsApp",
     email: "Correo",
     linkedin: "LinkedIn",
