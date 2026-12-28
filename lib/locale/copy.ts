@@ -73,8 +73,8 @@ const pt = {
     eyebrow: "Contato",
     title: "Vamos conversar?",
     description:
-      "Tem um desafio de plataforma, nuvem ou observabilidade — ou quer trocar ideia sobre algum projeto? Me chame no WhatsApp ou por e-mail.",
-    whatsapp: "Chamar no WhatsApp",
+      "Quer trocar ideia sobre plataforma, nuvem ou observabilidade? Me escreva.",
+    message: "Enviar mensagem",
     email: "Enviar e-mail",
     whatsappMessage: "Olá, Caio! Vim pelo seu portfólio.",
   },
@@ -293,8 +293,8 @@ const en: Copy = {
     eyebrow: "Contact",
     title: "Let's talk?",
     description:
-      "Got a platform, cloud or observability challenge — or want to chat about one of the projects? Reach me on WhatsApp or by email.",
-    whatsapp: "Message on WhatsApp",
+      "Want to talk about platforms, cloud or observability? Write to me.",
+    message: "Send a message",
     email: "Send an email",
     whatsappMessage: "Hi Caio! I found you through your portfolio.",
   },
@@ -510,8 +510,8 @@ const es: Copy = {
     eyebrow: "Contacto",
     title: "¿Hablamos?",
     description:
-      "¿Tienes un desafío de plataforma, nube u observabilidad — o quieres conversar sobre algún proyecto? Escríbeme por WhatsApp o por correo.",
-    whatsapp: "Escribir por WhatsApp",
+      "¿Quieres conversar sobre plataformas, nube u observabilidad? Escríbeme.",
+    message: "Enviar mensaje",
     email: "Enviar correo",
     whatsappMessage: "¡Hola, Caio! Vengo de tu portafolio.",
   },
