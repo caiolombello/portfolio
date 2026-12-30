@@ -115,6 +115,9 @@ const pt = {
     privateRepo: "Repositório privado",
     privateNote:
       "O código é privado; os detalhes técnicos estão descritos aqui.",
+    abuseReports: "Denúncias públicas",
+    abuseReportsNote: "Contador mantido pelo AbuseIPDB.",
+    abuseReportsAlt: "Total de endereços que publiquei no AbuseIPDB",
     year: "Ano",
     status: "Status",
     license: "Licença",
@@ -335,6 +338,9 @@ const en: Copy = {
     privateRepo: "Private repository",
     privateNote:
       "The code is private; the technical details are described here.",
+    abuseReports: "Public reports",
+    abuseReportsNote: "Counter kept by AbuseIPDB.",
+    abuseReportsAlt: "Total addresses I have reported to AbuseIPDB",
     year: "Year",
     status: "Status",
     license: "License",
@@ -552,6 +558,9 @@ const es: Copy = {
     privateRepo: "Repositorio privado",
     privateNote:
       "El código es privado; los detalles técnicos se describen aquí.",
+    abuseReports: "Denuncias públicas",
+    abuseReportsNote: "Contador mantenido por AbuseIPDB.",
+    abuseReportsAlt: "Total de direcciones que publiqué en AbuseIPDB",
     year: "Año",
     status: "Estado",
     license: "Licencia",

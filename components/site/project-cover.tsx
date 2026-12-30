@@ -28,6 +28,7 @@ const PROJECT_THEMES: Record<string, CoverTheme> = {
   quotalantern: theme("#0d2030", "#12293c", "#86d8ec", "#e7eef5"),
   "orla-desktop": theme("#111827", "#1b2a3a", "#69d7c2", "#edf1f9"),
   delexpress: theme("#0f1f26", "#17303a", "#f0956f", "#f6f1e7"),
+  "attack-reporting": theme("#0d100e", "#151a17", "#fb8a3a", "#eef2ee"),
   "radar-de-producao": theme("#140d09", "#1d130e", "#fb923c", "#fdebdd"),
   skills: theme("#0d1117", "#161d26", "#ff8a4c", "#c9dbe0"),
   perigauge: theme("#0e1124", "#151a33", "#a9b4ff", "#f2f4ff"),

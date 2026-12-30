@@ -177,6 +177,7 @@ export const ProjectSchema = z.object({
   liveUrl: ProjectLiveUrlSchema,
   liveUrl_pt: ProjectLiveUrlSchema,
   liveUrl_en: ProjectLiveUrlSchema,
+  abuseIpdbUserId: z.string().regex(/^\d+$/).optional(),
   featured: z.boolean().optional(),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
