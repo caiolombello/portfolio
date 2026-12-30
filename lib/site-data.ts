@@ -155,6 +155,7 @@ export interface ProjectView {
   imageUrl?: string;
   /** App screenshot shown as a window over the project palette */
   imageFramed: boolean;
+  abuseIpdbUserId?: string;
   featured: boolean;
   isPrivate: boolean;
 }
@@ -196,6 +197,7 @@ export function toProjectView(project: Project, locale: Locale): ProjectView {
       : liveUrl || undefined,
     imageUrl: localized(project, "imageUrl", locale) || undefined,
     imageFramed: Boolean(project.imageFramed),
+    abuseIpdbUserId: project.abuseIpdbUserId,
     featured: Boolean(project.featured),
     isPrivate: project.status === "private" || !project.githubUrl,
   };

@@ -14,6 +14,7 @@ import {
   Globe,
   Lock,
 } from "lucide-react";
+import { AbuseIpdbBadge } from "@/components/site/abuseipdb-badge";
 import { ContactCta } from "@/components/site/contact-cta";
 import { ProjectCard, TechList } from "@/components/site/project-card";
 import { ProjectCover, projectTheme } from "@/components/site/project-cover";
@@ -439,6 +440,24 @@ export async function ProjectPage({ id, locale }: ProjectPageProps) {
               )}
             </ul>
           </section>
+
+          {project.abuseIpdbUserId && (
+            <section
+              aria-labelledby="abuse-reports"
+              className="rounded-2xl border bg-card p-6"
+            >
+              <h2 id="abuse-reports" className="eyebrow">
+                {copy.projects.abuseReports}
+              </h2>
+              <AbuseIpdbBadge
+                userId={project.abuseIpdbUserId}
+                label={copy.projects.abuseReportsAlt}
+              />
+              <p className="mt-3 text-sm text-muted-foreground">
+                {copy.projects.abuseReportsNote}
+              </p>
+            </section>
+          )}
         </aside>
       </div>
 

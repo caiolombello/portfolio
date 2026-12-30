@@ -40,6 +40,8 @@ export interface Project {
   liveUrl?: string;
   liveUrl_pt?: string;
   liveUrl_en?: string;
+  /** AbuseIPDB account whose live report counter appears on the page. */
+  abuseIpdbUserId?: string;
   featured?: boolean;
   createdAt?: string;
   updatedAt?: string;

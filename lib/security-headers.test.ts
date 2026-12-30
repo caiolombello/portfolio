@@ -19,6 +19,7 @@ describe("security headers", () => {
     expect(csp).toContain("https://challenges.cloudflare.com");
     expect(csp).toContain("https://formspree.io");
     expect(csp).toContain("https://giscus.app");
+    expect(csp).toMatch(/img-src [^;]*https:\/\/www\.abuseipdb\.com/);
     expect(csp).toContain("https://*.vercel-insights.com");
     expect(csp).toContain("https://static.cloudflareinsights.com");
     expect(csp).toContain(new URL(getNewsletterApiUrl()).origin);
