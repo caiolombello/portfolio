@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { loadPostsFromDirectory } from "./files";
+import { loadPostsFromDirectory, loadProjects } from "./files";
 
 const temporaryDirectories: string[] = [];
 
@@ -68,7 +68,9 @@ describe("loadPostsFromDirectory", () => {
     writePost(directory, "invalid-date.en.md", { date: "2026-02-31" });
     writePost(directory, "invalid-date.pt.md", { date: "2026-02-31" });
 
-    expect(() => loadPostsFromDirectory(directory)).toThrow(/invalid blog date/i);
+    expect(() => loadPostsFromDirectory(directory)).toThrow(
+      /invalid blog date/i,
+    );
   });
 
   it("rejects post filenames without a supported locale", () => {
@@ -117,5 +119,16 @@ describe("loadPostsFromDirectory", () => {
     expect(() => loadPostsFromDirectory(missingDirectory)).toThrow(
       /posts directory.*missing/i,
     );
+  });
+});
+
+describe("loadProjects", () => {
+  it("only links related projects that exist", () => {
+    const projects = loadProjects();
+    const ids = projects.map((project) => project.id);
+    const related = projects.flatMap((project) => project.relatedProject ?? []);
+
+    expect(related).toContain("honeypot");
+    expect(related.filter((id) => !ids.includes(id))).toEqual([]);
   });
 });

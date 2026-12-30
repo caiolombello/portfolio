@@ -187,6 +187,7 @@ Individual JSON files for each portfolio project:
 - Images are 16:10 (1600x1000 WebP). Use `imageUrl_pt` and `imageUrl_en` when the interface differs per language.
 - Set `imageFramed: true` for a plain app screenshot; it appears as a window over the project palette from `components/site/project-cover.tsx`.
 - `abuseIpdbUserId` (optional) shows the live AbuseIPDB counter of that account on the project page.
+- `relatedProject` (optional) is the id of another project, linked from the "Links" card of the project page.
 - `status` and `category` labels live in `lib/locale/copy.ts`.
 - Featured projects with a `githubUrl` are also listed in the resume.
 
