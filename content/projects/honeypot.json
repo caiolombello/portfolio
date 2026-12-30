@@ -1,0 +1,63 @@
+{
+  "id": "honeypot",
+  "title_pt": "Honeypot em Rust",
+  "title_en": "Honeypot in Rust",
+  "tagline_pt": "Um servidor falso para estudar ataques, isolado até de si mesmo.",
+  "tagline_en": "A fake server for studying attacks, isolated even from itself.",
+  "shortDescription_pt": "Servidor falso, escrito do zero em Rust, que finge ser vulnerável para mostrar como os ataques agem. Nada do que recebe é executado.",
+  "shortDescription_en": "A fake server, written from scratch in Rust, that pretends to be vulnerable to show how attacks behave. Nothing it receives is ever executed.",
+  "description_pt": "Um honeypot é um servidor que existe para ser atacado. Ele parece vulnerável, mas não há nada de valor ali: quem tenta invadir mostra como trabalha e sai de mãos vazias.\n\nExistem honeypots prontos. Escrevi o meu porque queria entender e controlar cada comportamento, e um programa pronto traz código que eu não escolhi para o ponto mais exposto de todos. O custo é real: cada parte nova dá mais trabalho do que instalar algo que já existe.\n\nEle também tenta dizer se quem está do outro lado é um robô, uma pessoa ou um agente de IA. Essa resposta é uma estimativa por regras escritas à mão, ainda não calibrada, e vem sempre com as evidências que levaram a ela.",
+  "description_en": "A honeypot is a server that exists to be attacked. It looks vulnerable, but there is nothing of value inside: whoever tries to break in shows how they work and leaves empty-handed.\n\nReady-made honeypots exist. I wrote my own because I wanted to understand and control every behavior, and an off-the-shelf program brings code I did not choose to the most exposed spot of all. The cost is real: each new part takes more work than installing something that already exists.\n\nIt also tries to tell whether the other side is a bot, a person or an AI agent. That answer is an estimate from hand-written rules, not calibrated yet, and it always comes with the evidence behind it.",
+  "highlights_pt": [
+    "Nunca executa o que recebe, não baixa arquivos e não inicia conexões. O código que responde aos visitantes não faz nada disso, e o sistema operacional também bloqueia.",
+    "Tudo o que o visitante vê é simulado em memória. Não há arquivo, senha ou sistema real por trás das respostas.",
+    "Senhas e conteúdos enviados não são guardados. O registro usa categorias, números e códigos, nunca o texto que o visitante escreveu.",
+    "Fuzzing em todos os formatos que ele lê: entradas malformadas, geradas automaticamente, à procura de uma que derrube o programa.",
+    "Mais de 380 testes automatizados. Um deles tenta abrir uma conexão e rodar um programa de dentro do isolamento, e só passa se os dois falharem.",
+    "Conexões, memória, tempo e disco têm limite. Uma chave desliga tudo e, se o estado dela for incerto, o servidor para."
+  ],
+  "highlights_en": [
+    "It never executes what it receives, downloads files or starts connections. The code that answers visitors does none of that, and the operating system blocks it too.",
+    "Everything a visitor sees is simulated in memory. There is no real file, password or system behind the answers.",
+    "Passwords and submitted content are not stored. The log uses categories, numbers and codes, never the text a visitor wrote.",
+    "Fuzzing on every format it reads: malformed inputs, generated automatically, looking for one that crashes the program.",
+    "More than 380 automated tests. One tries to open a connection and run a program from inside the sandbox, and only passes if both fail.",
+    "Connections, memory, time and disk all have limits. One switch turns everything off and, if its state is uncertain, the server stops."
+  ],
+  "imageUrl_pt": "/images/projects/honeypot-pt.webp",
+  "imageUrl_en": "/images/projects/honeypot-en.webp",
+  "category": "cloud-automation",
+  "status": "private",
+  "year": 2026,
+  "technologies": [
+    {
+      "tech": "Rust"
+    },
+    {
+      "tech": "Tokio"
+    },
+    {
+      "tech": "SQLite"
+    },
+    {
+      "tech": "seccomp"
+    },
+    {
+      "tech": "systemd"
+    },
+    {
+      "tech": "nftables"
+    },
+    {
+      "tech": "cargo-fuzz"
+    }
+  ],
+  "featured": true,
+  "order": 6,
+  "caseStudy": {
+    "challenge_pt": "O maior risco de um honeypot é ser invadido de verdade e virar ponto de partida para atacar outros. O processo que lê os dados de quem ataca é o mais provável de cair, então o projeto parte da ideia de que um dia ele cai. A pergunta passa a ser o que o invasor consegue fazer a partir dali.",
+    "challenge_en": "The biggest risk of a honeypot is being broken into for real and used to attack others. The process that reads attacker data is the most likely one to fall, so the design assumes that one day it will. The question becomes what an intruder can do from there.",
+    "approach_pt": "O trabalho é dividido em processos separados. O que fala com a rede não grava em disco, não executa programas e não abre conexões. Ele só passa eventos, por um canal local, a um segundo processo, que grava em um banco e não tem rede. Esse segundo só aceita o primeiro como remetente e confere cada evento de novo, porque não confia nele. Quem tomasse o processo exposto poderia inventar eventos, mas não ler o histórico nem alcançar outras máquinas.",
+    "approach_en": "The work is split into separate processes. The one that talks to the network cannot write to disk, run programs or open connections. It only passes events, over a local channel, to a second process that writes to a database and has no network. The second one accepts only the first as a sender and checks every event again, because it does not trust it. Someone who took over the exposed process could make up events, but could not read the history or reach other machines."
+  }
+}

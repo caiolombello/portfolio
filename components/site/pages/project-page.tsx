@@ -8,8 +8,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Check,
+  FolderOpen,
   Github,
   Globe,
   Lock,
@@ -111,6 +113,9 @@ export async function ProjectPage({ id, locale }: ProjectPageProps) {
   ].filter((section) => Boolean(section.text));
   const outcomes =
     locale === "en" ? caseStudy?.outcomes_en : caseStudy?.outcomes_pt;
+  const related = projects.find(
+    (item) => item.id === sourceProject.relatedProject,
+  );
   const theme = projectTheme(project.id);
   const siteUrl = getSiteConfig().site.url;
   const others = [
@@ -386,6 +391,26 @@ export async function ProjectPage({ id, locale }: ProjectPageProps) {
               {copy.projects.links}
             </h2>
             <ul className="mt-4 space-y-1">
+              {related && (
+                <li>
+                  <Link
+                    href={related.href}
+                    className="group flex items-center justify-between gap-3 rounded-lg py-2 text-sm font-medium transition-colors hover:text-brand"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <FolderOpen
+                        className="h-4 w-4 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      {related.title}
+                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </li>
+              )}
               {project.liveUrl && (
                 <li>
                   <a

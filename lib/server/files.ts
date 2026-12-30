@@ -207,6 +207,7 @@ export function loadProjects() {
         liveUrl_pt: data.liveUrl_pt,
         liveUrl_en: data.liveUrl_en,
         abuseIpdbUserId: data.abuseIpdbUserId,
+        relatedProject: data.relatedProject,
         featured: data.featured || false,
         createdAt: data.createdAt,
         updatedAt: data.updatedAt,

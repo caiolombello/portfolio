@@ -29,6 +29,7 @@ const PROJECT_THEMES: Record<string, CoverTheme> = {
   "orla-desktop": theme("#111827", "#1b2a3a", "#69d7c2", "#edf1f9"),
   delexpress: theme("#0f1f26", "#17303a", "#f0956f", "#f6f1e7"),
   "attack-reporting": theme("#0d100e", "#151a17", "#fb8a3a", "#eef2ee"),
+  honeypot: theme("#12100a", "#1c1910", "#f4cf5a", "#f6f1e2"),
   "radar-de-producao": theme("#140d09", "#1d130e", "#fb923c", "#fdebdd"),
   skills: theme("#0d1117", "#161d26", "#ff8a4c", "#c9dbe0"),
   perigauge: theme("#0e1124", "#151a33", "#a9b4ff", "#f2f4ff"),
